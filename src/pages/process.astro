@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const steps = [
+  { n: '01', title: 'Discover', when: 'Week 1', text: 'A free consultation, followed by an in-depth assessment of academics, interests, personality and family goals. We listen first.', items: ['Free 30-minute consultation', 'Academic & interest assessment', 'Goal-setting with student and parents'] },
+  { n: '02', title: 'Plan', when: 'Weeks 2–4', text: 'We build a personalised roadmap with clear milestones — what to do, by when and why it matters.', items: ['Personalised admissions roadmap', 'Testing timeline', 'Initial university and country list'] },
+  { n: '03', title: 'Build', when: 'Ongoing', text: 'Students develop a distinctive profile through meaningful projects, leadership, competitions and research.', items: ['Extracurricular & project strategy', 'Summer programme guidance', 'Regular progress check-ins'] },
+  { n: '04', title: 'Apply', when: 'Application season', text: 'Essays, recommendations, activity lists and forms — reviewed, polished and submitted well before every deadline.', items: ['Essay coaching & multi-round reviews', 'Application form management', 'Mock interviews'] },
+  { n: '05', title: 'Launch', when: 'Offers & beyond', text: 'We help families compare offers, secure scholarships, prepare for visa interviews and get ready to move.', items: ['Offer & financial aid comparison', 'Visa documentation & mock interviews', 'Pre-departure orientation'] },
+];
+
+const timeline = [
+  { grade: 'Grade 8–9', focus: 'Explore interests, build strong academic habits, begin meaningful activities.' },
+  { grade: 'Grade 10', focus: 'Stream selection, deepen activities, plan summer programmes and early testing.' },
+  { grade: 'Grade 11', focus: 'Standardised tests, leadership and impact, research the university list.' },
+  { grade: 'Grade 12', focus: 'Essays, applications, interviews, decisions — then scholarships and visas.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'The CollegeMedha admissions process',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+};
+---
+<BaseLayout
+  title="Our Admissions Process"
+  description="CollegeMedha's five-step admissions process — Discover, Plan, Build, Apply, Launch — and a grade-by-grade timeline for students in grades 8 to 12."
+  schema={[schema]}
+>
+  <PageHero eyebrow="Our process" title="A clear plan, from first conversation to first day on campus" lead="Five structured stages, paced around your school year, so you always know what comes next." />
+
+  <section class="section">
+    <div class="container">
+      <ol class="timeline">
+        {steps.map((s) => (
+          <li class="step" data-reveal>
+            <div class="marker"><span>{s.n}</span></div>
+            <div class="card">
+              <p class="when">{s.when}</p>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+              <ul>{s.items.map((it) => <li><Icon name="check" size={18} /> {it}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Grade by grade</p>
+        <h2 data-reveal style="--d:.08s">When to focus on what</h2>
+      </div>
+      <div class="grades">
+        {timeline.map((t, i) => (
+          <div class="grade" data-reveal style={`--d:${i * 0.08}s`}>
+            <h3>{t.grade}</h3>
+            <p>{t.focus}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure where to start?" text="Tell us your grade and goals — we will suggest the right next step in a free consultation." />
+</BaseLayout>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 880px; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--red), var(--sky), var(--green)); opacity: 0.35; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 1.75rem; padding-bottom: 2rem; }
+  .marker span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--navy-700); color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 0 0 0 6px #fff; position: relative; }
+  .card { padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: box-shadow 0.5s var(--ease), transform 0.5s var(--ease); }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .when { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sky); margin-bottom: 0.4rem; }
+  .card h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  .card > p { color: var(--muted); }
+  .card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .card li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--surface); font-size: 0.9rem; font-weight: 550; }
+  .card li :global(svg) { color: var(--green); }
+  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .grade { padding: 1.75rem; border-radius: var(--radius); background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
+  .grade p { margin: 0; font-size: 0.97rem; }
+  @media (max-width: 900px) { .grades { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .grades { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 0.75rem; }
+    .timeline::before { display: none; }
+    .card { padding: 1.5rem; }
+  }
+</style>

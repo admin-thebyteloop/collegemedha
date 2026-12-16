@@ -1,0 +1,18 @@
+---
+import Chevrons from './Chevrons.astro';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<span class:list={['logo', { 'logo--light': light }]}>
+  <span class="college">college</span>
+  <Chevrons class="mark" size={30} />
+  <span class="medha">medha</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; color: var(--navy-700); }
+  .college { font-weight: 450; }
+  .medha { font-weight: 850; }
+  .mark { width: 1.15em; height: auto; transform: translateY(-0.04em); transition: transform 0.5s var(--ease); }
+  .logo:hover .mark { transform: translateY(-0.18em); }
+  .logo--light { color: #fff; }
+</style>

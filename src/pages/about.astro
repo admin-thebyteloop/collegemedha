@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import session from '../assets/images/counselling-session.jpg';
+import grads from '../assets/images/graduates.jpg';
+
+const values = [
+  { icon: 'user', title: 'Student first', text: 'Every plan starts with the student — their strengths, curiosity and ambitions — not a template.' },
+  { icon: 'shield', title: 'Integrity', text: 'Honest advice, realistic lists and authentic applications. Always the student’s own work.' },
+  { icon: 'target', title: 'Clarity', text: 'Clear plans, clear deadlines and clear communication with students and parents.' },
+  { icon: 'heart', title: 'Care', text: 'Admissions can be stressful. We bring calm, structure and encouragement to the journey.' },
+];
+---
+<BaseLayout
+  title="About Us"
+  description="CollegeMedha (formerly Ridge Educational Services) is a college admissions consultancy on a mission to help every ambitious student find — and win a place at — the right university."
+>
+  <PageHero
+    eyebrow="About CollegeMedha"
+    title="Bright minds deserve a clear path forward"
+    lead="CollegeMedha is the new name for Ridge Educational Services — the same experienced team and student-first approach, with a refreshed vision for the next generation of applicants."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 data-reveal style="--d:.08s">Why “Medha”?</h2>
+        <p class="lead" data-reveal style="--d:.16s">
+          <em>Medha</em> is the Sanskrit word for intellect and wisdom. It captures what we believe every student brings to the
+          table — and what we help them express to the universities that matter to them.
+        </p>
+        <p data-reveal style="--d:.2s">
+          Our logo’s three rising chevrons represent the journey we take together: discovering who you are, building a profile
+          you’re proud of, and rising to the university that fits you best.
+        </p>
+      </div>
+      <div class="media" data-reveal>
+        <Image src={session} alt="CollegeMedha counsellor working with a student and parent" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Our mission</p>
+        <h2 data-reveal style="--d:.08s">Help every ambitious student find — and win a place at — the right university.</h2>
+      </div>
+      <div class="values">
+        {values.map((v, i) => (
+          <article class="value" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="v-icon"><Icon name={v.icon} size={24} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--rev">
+      <div class="media" data-reveal>
+        <Image src={grads} alt="Graduates celebrating by throwing their caps in the air" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Our approach</p>
+        <h2 data-reveal style="--d:.08s">Personal, strategic and built around outcomes</h2>
+        <p class="lead" data-reveal style="--d:.16s">
+          We combine deep admissions knowledge with genuine mentorship. Students leave not just with offers, but with the
+          confidence and self-knowledge to thrive once they arrive.
+        </p>
+        <a href="/process/" class="btn" data-reveal style="--d:.24s">See how we work <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+  .split--rev .media { order: -1; }
+  .media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 3 / 2.3; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .value { padding: 2rem; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .value:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .v-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--navy-50); color: var(--navy-700); margin-bottom: 1.25rem; }
+  .value p { color: var(--muted); margin: 0; }
+  .btn { margin-top: 1rem; }
+  @media (max-width: 960px) { .values { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .split--rev .media { order: 0; } }
+  @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+</style>

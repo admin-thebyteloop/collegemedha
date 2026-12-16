@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { SITE, NAV } from '../config/site';
+import { SERVICES } from '../config/services';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container grid">
+    <div class="about">
+      <a href="/" aria-label="CollegeMedha home"><Logo light /></a>
+      <p>{SITE.tagline} Personalised admissions counselling for ambitious students and their families.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Company</h2>
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Services</h2>
+      <ul>{SERVICES.slice(0, 6).map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
+        <li>{SITE.address}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bottom">
+    <p>© {year} {SITE.name}. All rights reserved.</p>
+    <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--navy-950); color: #aab6d3; padding-top: clamp(3.5rem, 8vw, 5.5rem); font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.3fr; gap: 2.5rem; }
+  .about p { margin-top: 1.25rem; max-width: 34ch; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: #fff; margin-bottom: 1.1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  a { transition: color 0.2s; }
+  ul a:hover { color: #fff; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 3.5rem; padding-block: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .bottom p { margin: 0; font-size: 0.875rem; }
+  .stripe { display: flex; gap: 6px; }
+  .stripe span { width: 22px; height: 4px; border-radius: 4px; background: var(--red); }
+  .stripe span:nth-child(2) { background: var(--sky); }
+  .stripe span:nth-child(3) { background: var(--green); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>
