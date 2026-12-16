@@ -1,27 +1,38 @@
-// Central place for brand + contact details. Replace placeholders before launch.
+// Central place for brand + contact details.
 export const SITE = {
   name: 'CollegeMedha',
-  tagline: 'Smarter college admissions, start to finish.',
+  formerly: 'Ridge Educational Services',
+  founded: 2013,
+  tagline: 'Creating the future, one student at a time.',
   description:
-    'CollegeMedha is a college admissions consultancy helping students and families plan, apply and win admission to top universities in India and abroad — with expert counselling, essay coaching and application strategy.',
+    'CollegeMedha (formerly Ridge Educational Services) is a trusted college admissions consultancy in India since 2013 — academic planning, admission assistance for Engineering, Pharmacy and Arts colleges, scholarships, counselling and entrance exam support.',
   url: 'https://www.collegemedha.com',
-  email: 'hello@collegemedha.com', // TODO: confirm
-  phone: '+91 00000 00000', // TODO: confirm
-  phoneHref: '+910000000000', // TODO: confirm
-  address: 'India · Serving students worldwide', // TODO: confirm
-  // Form endpoint (e.g. Formspree, Basin, Web3Forms). Leave empty to fall back to mailto.
+  email: 'info@collegemedha.com', // TODO: confirm (old site used info@ridgeedu.com)
+  phone: '+91 999 000 1122',
+  phoneHref: '+919990001122',
+  whatsapp: '919990001122',
+  address: 'Tamil Nadu, India', // TODO: add full office address
+  // Form endpoint (e.g. Formspree, Web3Forms). Leave empty to fall back to WhatsApp.
   formEndpoint: '',
   social: {
-    linkedin: '',
-    instagram: '',
-    youtube: '',
+    facebook: '', // TODO
+    instagram: '', // TODO
+    linkedin: '', // TODO
   },
+  admissionsYear: '2027',
 };
+
+export const STATS = [
+  { value: '10+', label: 'Years of legacy' },
+  { value: '5000+', label: 'Success stories' },
+  { value: '14', label: 'Partner institutions' },
+  { value: '2024', label: 'Consultant award winner' },
+];
 
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
-  { href: '/process/', label: 'Our Process' },
+  { href: '/partners/', label: 'Partners' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];

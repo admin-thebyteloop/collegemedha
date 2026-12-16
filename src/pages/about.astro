@@ -8,34 +8,39 @@ import session from '../assets/images/counselling-session.jpg';
 import grads from '../assets/images/graduates.jpg';
 
 const values = [
-  { icon: 'user', title: 'Student first', text: 'Every plan starts with the student — their strengths, curiosity and ambitions — not a template.' },
-  { icon: 'shield', title: 'Integrity', text: 'Honest advice, realistic lists and authentic applications. Always the student’s own work.' },
-  { icon: 'target', title: 'Clarity', text: 'Clear plans, clear deadlines and clear communication with students and parents.' },
-  { icon: 'heart', title: 'Care', text: 'Admissions can be stressful. We bring calm, structure and encouragement to the journey.' },
+  { icon: 'shield', title: 'Certified expertise', text: 'An authorised admissions partner to leading institutions across Tamil Nadu and beyond.' },
+  { icon: 'chart', title: 'Data driven', text: 'Predictive college placement insights matched to each student’s marks, interests and budget.' },
+  { icon: 'award', title: 'Award winning', text: 'Consultant Award Winner 2024 for exceptional service and student placement outcomes across India.' },
+  { icon: 'heart', title: 'Student first', text: 'Honest advice and calm, step-by-step support for students and parents alike.' },
 ];
 ---
 <BaseLayout
   title="About Us"
-  description="CollegeMedha (formerly Ridge Educational Services) is a college admissions consultancy on a mission to help every ambitious student find — and win a place at — the right university."
+  description="CollegeMedha, formerly Ridge Educational Services, has guided 5000+ students into the right colleges since 2013. Award-winning, authorised admissions partner in India."
 >
   <PageHero
     eyebrow="About CollegeMedha"
-    title="Bright minds deserve a clear path forward"
-    lead="CollegeMedha is the new name for Ridge Educational Services — the same experienced team and student-first approach, with a refreshed vision for the next generation of applicants."
+    title="A decade of shaping careers"
+    lead="Established in 2013 as Ridge Educational Services, we have become a leading beacon for students seeking quality higher education. Today we continue that work as CollegeMedha."
   />
 
   <section class="section">
     <div class="container split">
       <div>
         <p class="eyebrow" data-reveal>Our story</p>
-        <h2 data-reveal style="--d:.08s">Why “Medha”?</h2>
-        <p class="lead" data-reveal style="--d:.16s">
+        <h2 data-reveal style="--d:.08s">We bridge the gap between your aspirations and world-class institutions</h2>
+        <p data-reveal style="--d:.12s">
+          We don’t just process applications; we architect careers through personalised mentorship and deep industry
+          connections. Over more than ten years, 5000+ students have trusted us with one of the biggest decisions of their lives.
+        </p>
+        <h3 data-reveal style="--d:.14s">Why “Medha”?</h3>
+        <p data-reveal style="--d:.16s">
           <em>Medha</em> is the Sanskrit word for intellect and wisdom. It captures what we believe every student brings to the
-          table — and what we help them express to the universities that matter to them.
+          table — and what we help them express to the colleges that matter to them.
         </p>
         <p data-reveal style="--d:.2s">
           Our logo’s three rising chevrons represent the journey we take together: discovering who you are, building a profile
-          you’re proud of, and rising to the university that fits you best.
+          you’re proud of, and rising to the college that fits you best.
         </p>
       </div>
       <div class="media" data-reveal>
@@ -48,7 +53,7 @@ const values = [
     <div class="container">
       <div class="section-head section-head--center">
         <p class="eyebrow" data-reveal>Our mission</p>
-        <h2 data-reveal style="--d:.08s">Help every ambitious student find — and win a place at — the right university.</h2>
+        <h2 data-reveal style="--d:.08s">Help every student find — and secure — the right course at the right college.</h2>
       </div>
       <div class="values">
         {values.map((v, i) => (
@@ -68,11 +73,11 @@ const values = [
         <Image src={grads} alt="Graduates celebrating by throwing their caps in the air" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
       <div>
-        <p class="eyebrow" data-reveal>Our approach</p>
-        <h2 data-reveal style="--d:.08s">Personal, strategic and built around outcomes</h2>
+        <p class="eyebrow" data-reveal>Our track record</p>
+        <h2 data-reveal style="--d:.08s">10+ years. 5000+ success stories.</h2>
         <p class="lead" data-reveal style="--d:.16s">
-          We combine deep admissions knowledge with genuine mentorship. Students leave not just with offers, but with the
-          confidence and self-knowledge to thrive once they arrive.
+          Every student has a unique path to greatness. We combine deep admissions knowledge with genuine mentorship, so
+          students join not just a college, but the right one for their future.
         </p>
         <a href="/process/" class="btn" data-reveal style="--d:.24s">See how we work <Icon name="arrow" size={18} /></a>
       </div>
@@ -93,6 +98,7 @@ const values = [
   .v-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--navy-50); color: var(--navy-700); margin-bottom: 1.25rem; }
   .value p { color: var(--muted); margin: 0; }
   .btn { margin-top: 1rem; }
+  h3 { margin-top: 1.5rem; }
   @media (max-width: 960px) { .values { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .split--rev .media { order: 0; } }
   @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
 </style>

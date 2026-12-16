@@ -14,7 +14,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         ))}
       </ul>
     </nav>
-    <a href="/contact/" class="btn cta">Book a free consultation</a>
+    <a href="/contact/" class="btn cta">Free consultation</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -25,7 +25,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
       ))}
     </ul>
-    <a href="/contact/" class="btn">Book a free consultation</a>
+    <a href="/contact/" class="btn">Free consultation</a>
   </div>
 </header>
 

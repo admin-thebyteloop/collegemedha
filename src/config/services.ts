@@ -3,72 +3,53 @@ export type Service = {
   title: string;
   summary: string;
   points: string[];
-  icon: 'compass' | 'pen' | 'target' | 'spark' | 'coin' | 'plane' | 'chart' | 'book';
+  icon: 'compass' | 'pen' | 'target' | 'spark' | 'coin' | 'plane' | 'chart' | 'book' | 'user' | 'star' | 'clipboard';
 };
 
+// The six specialisations from the original site, expanded.
 export const SERVICES: Service[] = [
   {
-    slug: 'career-counselling',
-    title: 'Career & Stream Counselling',
-    summary:
-      'Clarity before commitment. We help students in grades 8–12 discover their strengths and choose the right stream, major and career direction.',
-    points: ['Psychometric & interest assessment', 'Stream and subject selection', 'Major and career mapping'],
+    slug: 'academic-planning',
+    title: 'Academic Planning',
+    summary: 'Personalised roadmaps tailored to your career goals and academic strengths.',
+    points: ['Strengths & interest assessment', 'Course and career mapping', 'Step-by-step admission roadmap'],
     icon: 'compass',
   },
   {
-    slug: 'profile-building',
-    title: 'Profile Building',
-    summary:
-      'Admissions officers look for depth, not a checklist. We design a multi-year roadmap of academics, projects, research and leadership that tells a coherent story.',
-    points: ['Extracurricular & leadership strategy', 'Research and passion projects', 'Summer programme guidance'],
-    icon: 'chart',
+    slug: 'admission-assistance',
+    title: 'Admission Assistance',
+    summary: 'Hassle-free application processing for Engineering, Pharmacy and Arts & Science colleges.',
+    points: ['Application filing & documentation', 'Counselling-round guidance', 'Direct coordination with partner colleges'],
+    icon: 'clipboard',
   },
   {
-    slug: 'university-shortlisting',
-    title: 'University Shortlisting',
-    summary:
-      'A balanced list of reach, target and likely universities, matched to academic fit, budget, location and long-term goals across the US, UK, Canada, Europe, Asia and India.',
-    points: ['Data-driven fit analysis', 'Country & course comparison', 'Early Decision / Early Action strategy'],
-    icon: 'target',
-  },
-  {
-    slug: 'essays-applications',
-    title: 'Essays & Applications',
-    summary:
-      'Personal statements, supplements and SOPs that sound like you — only sharper. We coach, review and refine every draft until it is ready to submit.',
-    points: ['Brainstorming & narrative coaching', 'Multi-round essay reviews', 'Common App, UCAS & portal management'],
-    icon: 'pen',
-  },
-  {
-    slug: 'test-prep',
-    title: 'Test Planning',
-    summary:
-      'The right test, the right timeline. Guidance and preparation planning for SAT, ACT, AP, IELTS, TOEFL and Duolingo English Test.',
-    points: ['Diagnostic and test selection', 'Score targets per university', 'Prep schedule & resources'],
-    icon: 'book',
-  },
-  {
-    slug: 'interview-prep',
-    title: 'Interview Preparation',
-    summary:
-      'Mock interviews with structured feedback so students walk into alumni and admissions interviews calm, confident and articulate.',
-    points: ['Mock interviews', 'Communication coaching', 'University-specific preparation'],
-    icon: 'spark',
-  },
-  {
-    slug: 'scholarships',
-    title: 'Scholarships & Financial Aid',
-    summary:
-      'Studying abroad is a major investment. We identify merit and need-based scholarships and guide families through financial aid forms like CSS Profile.',
-    points: ['Scholarship search & applications', 'Financial aid documentation', 'Offer comparison'],
+    slug: 'scholarships-aid',
+    title: 'Scholarships & Aid',
+    summary: 'Guiding you through financial aid options and securing the scholarships available to you.',
+    points: ['Merit & need-based scholarships', 'Government scheme guidance', 'Fee structure comparison'],
     icon: 'coin',
   },
   {
-    slug: 'visa-pre-departure',
-    title: 'Visa & Pre-Departure',
-    summary:
-      'From acceptance to arrival. Visa documentation, mock visa interviews, accommodation and pre-departure orientation for a smooth transition.',
-    points: ['Visa documentation & mock interviews', 'Accommodation guidance', 'Pre-departure orientation'],
-    icon: 'plane',
+    slug: 'college-counselling',
+    title: 'College Counselling',
+    summary: 'One-on-one sessions to help you choose the right institution for your aspirations.',
+    points: ['College & course shortlisting', 'Campus, placement & fee comparison', 'Parent consultations'],
+    icon: 'user',
+  },
+  {
+    slug: 'entrance-exam-support',
+    title: 'Entrance Exam Support',
+    summary: 'Preparation tips and material guidance for competitive entrance tests.',
+    points: ['Exam selection & timelines', 'Study material guidance', 'Preparation strategy'],
+    icon: 'pen',
+  },
+  {
+    slug: 'specialised-needs',
+    title: 'Specialised Needs',
+    summary: 'Customised support for students with unique requirements or diverse backgrounds.',
+    points: ['Lateral entry & transfers', 'Students from other states & boards', 'Individual accommodations'],
+    icon: 'star',
   },
 ];
+
+export const INTERESTS = ['Engineering Admissions', 'Pharmacy Admissions', 'Arts & Science Admissions', 'Scholarships & Aid', 'Study Abroad', 'Other'];

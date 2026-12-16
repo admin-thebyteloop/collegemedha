@@ -18,20 +18,20 @@ const schema = {
 };
 
 const packages = [
-  { name: 'Foundation', who: 'Grades 8–10', text: 'Career discovery, stream selection and a long-term profile-building roadmap.' },
-  { name: 'Complete Admissions', who: 'Grades 11–12', text: 'Everything from shortlisting and essays to interviews, offers and visas — our most popular programme.', featured: true },
-  { name: 'Application Sprint', who: 'Final year', text: 'Focused, intensive support on essays and applications for students with close deadlines.' },
+  { name: 'Free Consultation', who: 'Start here', text: 'A one-on-one session with our experts and a personalised admission roadmap — no obligation.' },
+  { name: 'Complete Admission Support', who: 'Class 12 & after results', text: 'Planning, college selection, applications, counselling rounds and scholarships — handled end to end. Our most popular choice.', featured: true },
+  { name: 'Counselling Sessions', who: 'Class 10–12', text: 'Focused sessions on course and career choice, college shortlisting or entrance exam planning.' },
 ];
 ---
 <BaseLayout
   title="Admissions Counselling Services"
-  description="Career counselling, profile building, university shortlisting, essay coaching, test planning, interview prep, scholarships and visa guidance — CollegeMedha's complete admissions services."
+  description="Academic planning, admission assistance for Engineering, Pharmacy and Arts colleges, scholarships, college counselling, entrance exam support and specialised guidance from CollegeMedha."
   schema={[schema]}
 >
   <PageHero
     eyebrow="Services"
-    title="Everything you need to apply with confidence"
-    lead="Pick a complete programme or the specific support you need. Every service is delivered one-on-one by an experienced counsellor."
+    title="End-to-end educational consulting"
+    lead="Six specialisations, one goal: the right course at the right college. Every service is delivered one-on-one by experienced counsellors."
   />
 
   <section class="section">
@@ -58,8 +58,8 @@ const packages = [
     <div class="container">
       <div class="section-head section-head--center">
         <p class="eyebrow" data-reveal>Programmes</p>
-        <h2 data-reveal style="--d:.08s">Support that matches where you are</h2>
-        <p class="lead" data-reveal style="--d:.16s">Every programme is customised after your free consultation.</p>
+        <h2 data-reveal style="--d:.08s">Choose the support you need</h2>
+        <p class="lead" data-reveal style="--d:.16s">Every plan is customised after your free consultation.</p>
       </div>
       <div class="packages">
         {packages.map((p, i) => (
@@ -78,14 +78,14 @@ const packages = [
   <section class="section">
     <div class="container split">
       <div class="media" data-reveal>
-        <Image src={essay} alt="Student drafting a college application essay in a notebook beside a laptop" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+        <Image src={essay} alt="Student preparing college application documents in a notebook beside a laptop" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
       <div>
-        <p class="eyebrow" data-reveal>Essay coaching</p>
-        <h2 data-reveal style="--d:.08s">Their story, told brilliantly</h2>
+        <p class="eyebrow" data-reveal>Paperwork, handled</p>
+        <h2 data-reveal style="--d:.08s">Hassle-free applications</h2>
         <p class="lead" data-reveal style="--d:.16s">
-          Great essays are discovered, not manufactured. We help students find the experiences that matter, shape them into a
-          compelling narrative and refine every line — while keeping the voice unmistakably their own.
+          Forms, certificates, deadlines and counselling rounds can overwhelm any family. We organise every document, track
+          every date and coordinate directly with colleges, so students can focus on their exams.
         </p>
       </div>
     </div>

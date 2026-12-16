@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PARTNERS } from '../config/partners';
+import campus from '../assets/images/campus.jpg';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'CollegeMedha associated partner institutions',
+  itemListElement: PARTNERS.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CollegeOrUniversity', name } })),
+};
+---
+<BaseLayout
+  title="Associated Partner Colleges"
+  description="CollegeMedha is an authorised admissions partner to leading institutions including PPG, Rathinam, Hindusthan, Karpagam, Sri Shakthi, JCT, RVS, Suguna and more."
+  schema={[schema]}
+>
+  <PageHero
+    eyebrow="Associated partners"
+    title="Trusted by leading institutions"
+    lead="As an authorised admissions partner, we work directly with respected colleges — so students get accurate information and a smoother admission process."
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul class="grid">
+        {PARTNERS.map((p, i) => (
+          <li class="card" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            <span class="mono" aria-hidden="true">{p.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('')}</span>
+            <span class="name">{p}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="note" data-reveal>Not on the list? We advise on the best-fit college for every student, partner or not.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <Image src={campus} alt="" class="band-bg" widths={[800, 1200, 1464]} sizes="100vw" loading="lazy" />
+    <div class="band-shade" aria-hidden="true"></div>
+    <div class="container band-copy" data-reveal>
+      <h2>Engineering · Pharmacy · Arts & Science</h2>
+      <p>Get honest, side-by-side guidance on courses, fees, placements and campus life before you decide.</p>
+      <a href="/contact/" class="btn btn--light">Talk to a counsellor <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  .card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+  .mono { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--navy-50); color: var(--navy-700); font-weight: 800; letter-spacing: 0.02em; }
+  .card:nth-child(3n + 1) .mono { box-shadow: inset 0 -3px 0 var(--red); }
+  .card:nth-child(3n + 2) .mono { box-shadow: inset 0 -3px 0 var(--sky); }
+  .card:nth-child(3n) .mono { box-shadow: inset 0 -3px 0 var(--green); }
+  .name { font-weight: 650; color: var(--navy-900); line-height: 1.35; }
+  .note { margin-top: 2rem; color: var(--muted); text-align: center; }
+  .band { position: relative; isolation: isolate; overflow: hidden; min-height: 420px; display: grid; align-items: center; margin-bottom: var(--section); }
+  .band-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .band-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(7 20 48 / 0.9), rgb(7 20 48 / 0.35)); }
+  .band-copy { color: #dbe3f5; padding-block: 4rem; }
+  .band-copy h2 { color: #fff; max-width: 18ch; }
+  .band-copy p { max-width: 50ch; font-size: 1.125rem; }
+</style>

@@ -1,6 +1,6 @@
 # CollegeMedha website
 
-Marketing site for CollegeMedha (formerly Ridge Educational Services), built with [Astro](https://astro.build).
+Marketing site for CollegeMedha (formerly Ridge Educational Services, est. 2013), built with [Astro](https://astro.build).
 
 - Static, zero-framework output: tiny JS (scroll reveal, mobile menu), self-hosted variable font.
 - Responsive images via `astro:assets` (WebP, multiple widths, lazy loading).
@@ -22,9 +22,9 @@ Edit `src/config/site.ts`:
 
 - `url` (also `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`)
 - `email`, `phone`, `address`, social links
-- `formEndpoint` — the contact form falls back to `mailto:` until a form service (Formspree, Web3Forms, etc.) is set.
+- `formEndpoint` — until a form service (Formspree, Web3Forms, etc.) is set, the contact form opens WhatsApp with the enquiry pre-filled.
 
-Services live in `src/config/services.ts`, FAQs in `src/config/faq.ts`.
+Services live in `src/config/services.ts`, partner colleges in `src/config/partners.ts`, stats in `src/config/site.ts`, FAQs in `src/config/faq.ts`.
 Images in `src/assets/images/` were generated with Higgsfield.
 
 ## Deploy

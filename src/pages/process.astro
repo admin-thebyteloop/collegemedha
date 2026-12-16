@@ -5,18 +5,18 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const steps = [
-  { n: '01', title: 'Discover', when: 'Week 1', text: 'A free consultation, followed by an in-depth assessment of academics, interests, personality and family goals. We listen first.', items: ['Free 30-minute consultation', 'Academic & interest assessment', 'Goal-setting with student and parents'] },
-  { n: '02', title: 'Plan', when: 'Weeks 2–4', text: 'We build a personalised roadmap with clear milestones — what to do, by when and why it matters.', items: ['Personalised admissions roadmap', 'Testing timeline', 'Initial university and country list'] },
-  { n: '03', title: 'Build', when: 'Ongoing', text: 'Students develop a distinctive profile through meaningful projects, leadership, competitions and research.', items: ['Extracurricular & project strategy', 'Summer programme guidance', 'Regular progress check-ins'] },
-  { n: '04', title: 'Apply', when: 'Application season', text: 'Essays, recommendations, activity lists and forms — reviewed, polished and submitted well before every deadline.', items: ['Essay coaching & multi-round reviews', 'Application form management', 'Mock interviews'] },
-  { n: '05', title: 'Launch', when: 'Offers & beyond', text: 'We help families compare offers, secure scholarships, prepare for visa interviews and get ready to move.', items: ['Offer & financial aid comparison', 'Visa documentation & mock interviews', 'Pre-departure orientation'] },
+  { n: '01', title: 'Consult', when: 'Step 1', text: 'A free session with our experts to understand the student’s marks, interests, budget and family goals. We listen first.', items: ['Free consultation', 'Strengths & interest assessment', 'Goal-setting with student and parents'] },
+  { n: '02', title: 'Plan', when: 'Step 2', text: 'A personalised roadmap with the right courses, entrance exams and a shortlist of colleges that fit.', items: ['Personalised admission roadmap', 'Course & career mapping', 'College shortlist'] },
+  { n: '03', title: 'Prepare', when: 'Step 3', text: 'Entrance exam guidance, certificates and documents in order, and scholarship applications ready.', items: ['Entrance exam support', 'Document checklist', 'Scholarship applications'] },
+  { n: '04', title: 'Apply', when: 'Admission season', text: 'Hassle-free application processing and step-by-step guidance through every counselling round.', items: ['Application filing', 'Counselling-round guidance', 'Coordination with colleges'] },
+  { n: '05', title: 'Join', when: 'Admission confirmed', text: 'We help families confirm the seat, understand fees and scholarships, and start college with confidence.', items: ['Fee & scholarship guidance', 'Admission confirmation', 'Smooth start on campus'] },
 ];
 
 const timeline = [
-  { grade: 'Grade 8–9', focus: 'Explore interests, build strong academic habits, begin meaningful activities.' },
-  { grade: 'Grade 10', focus: 'Stream selection, deepen activities, plan summer programmes and early testing.' },
-  { grade: 'Grade 11', focus: 'Standardised tests, leadership and impact, research the university list.' },
-  { grade: 'Grade 12', focus: 'Essays, applications, interviews, decisions — then scholarships and visas.' },
+  { grade: 'Class 10', focus: 'Choose the right stream and subjects for the career you want.' },
+  { grade: 'Class 11', focus: 'Explore courses and careers, and plan for the entrance exams ahead.' },
+  { grade: 'Class 12', focus: 'Entrance exams, college shortlisting, documents and scholarship planning.' },
+  { grade: 'After results', focus: 'Applications, counselling rounds, admission confirmation and fees.' },
 ];
 
 const schema = {
@@ -28,10 +28,10 @@ const schema = {
 ---
 <BaseLayout
   title="Our Admissions Process"
-  description="CollegeMedha's five-step admissions process — Discover, Plan, Build, Apply, Launch — and a grade-by-grade timeline for students in grades 8 to 12."
+  description="CollegeMedha's five-step admissions process — Consult, Plan, Prepare, Apply, Join — and what to focus on from Class 10 to admission day."
   schema={[schema]}
 >
-  <PageHero eyebrow="Our process" title="A clear plan, from first conversation to first day on campus" lead="Five structured stages, paced around your school year, so you always know what comes next." />
+  <PageHero eyebrow="Our process" title="A clear plan, from first conversation to first day on campus" lead="Five structured stages, timed around the admission calendar, so you always know what comes next." />
 
   <section class="section">
     <div class="container">
@@ -54,7 +54,7 @@ const schema = {
   <section class="section section--dark">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow" data-reveal>Grade by grade</p>
+        <p class="eyebrow" data-reveal>Class by class</p>
         <h2 data-reveal style="--d:.08s">When to focus on what</h2>
       </div>
       <div class="grades">
@@ -68,7 +68,7 @@ const schema = {
     </div>
   </section>
 
-  <CtaBand title="Not sure where to start?" text="Tell us your grade and goals — we will suggest the right next step in a free consultation." />
+  <CtaBand title="Not sure where to start?" text="Tell us your class and goals — we will suggest the right next step in a free consultation." />
 </BaseLayout>
 
 <style>

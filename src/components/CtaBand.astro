@@ -4,8 +4,8 @@ import grads from '../assets/images/graduates.jpg';
 import Icon from './Icon.astro';
 interface Props { title?: string; text?: string }
 const {
-  title = 'Ready to plan your path to the right university?',
-  text = 'Book a free 30-minute consultation. We will review where you stand today and map out the next steps — no obligation.',
+  title = 'Ready to design your future?',
+  text = 'Book a free consultation. Our experts will contact you with a personalised roadmap — no obligation.',
 } = Astro.props;
 ---
 <section class="section cta-wrap">
@@ -17,7 +17,7 @@ const {
         <h2>{title}</h2>
         <p>{text}</p>
         <div class="actions">
-          <a href="/contact/" class="btn btn--light">Book a free consultation <Icon name="arrow" size={18} /></a>
+          <a href="/contact/" class="btn btn--light">Consult for free <Icon name="arrow" size={18} /></a>
           <a href="/services/" class="link">Explore services</a>
         </div>
       </div>

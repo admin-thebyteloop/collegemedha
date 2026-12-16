@@ -2,13 +2,15 @@
 import Logo from './Logo.astro';
 import { SITE, NAV } from '../config/site';
 import { SERVICES } from '../config/services';
+import Social from './Social.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container grid">
     <div class="about">
       <a href="/" aria-label="CollegeMedha home"><Logo light /></a>
-      <p>{SITE.tagline} Personalised admissions counselling for ambitious students and their families.</p>
+      <p>Leading the way in educational consulting since {SITE.founded}. We believe every student has a unique path to greatness.</p>
+      <Social />
     </div>
     <nav aria-label="Footer">
       <h2>Company</h2>
@@ -28,7 +30,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="container bottom">
-    <p>© {year} {SITE.name}. All rights reserved.</p>
+    <p>© {year} {SITE.name} (formerly {SITE.formerly}). Excellence as standard.</p>
     <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
   </div>
 </footer>

@@ -6,25 +6,26 @@ import Chevrons from '../components/Chevrons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SERVICES } from '../config/services';
 import { FAQ } from '../config/faq';
+import { PARTNERS } from '../config/partners';
+import { SITE, STATS } from '../config/site';
 import hero from '../assets/images/hero-student.jpg';
 import session from '../assets/images/counselling-session.jpg';
 import campus from '../assets/images/campus.jpg';
 import online from '../assets/images/online-mentoring.jpg';
 
-const destinations = ['United States', 'United Kingdom', 'Canada', 'Europe', 'Australia', 'Singapore', 'Hong Kong', 'India'];
 
 const pillars = [
-  { icon: 'user', title: 'One dedicated mentor', text: 'A single expert counsellor who knows your child’s story, goals and deadlines — not a rotating call centre.' },
-  { icon: 'target', title: 'Strategy, not guesswork', text: 'Every recommendation is grounded in admissions data, university priorities and the student’s genuine strengths.' },
-  { icon: 'shield', title: 'Authentic & ethical', text: 'We coach students to tell their own story brilliantly. Their voice, their work — sharpened by expert feedback.' },
+  { icon: 'shield', title: 'Certified expertise', text: 'An authorised admissions partner to leading institutions, with more than a decade of experience behind every recommendation.' },
+  { icon: 'chart', title: 'Data driven', text: 'Predictive college placement insights that match each student’s marks, interests and budget to the right colleges.' },
+  { icon: 'user', title: 'Personal mentorship', text: 'One-on-one guidance for students and parents — we don’t just process applications, we architect careers.' },
 ];
 
 const steps = [
-  { n: '01', title: 'Discover', text: 'Free consultation and in-depth assessment of academics, interests and goals.' },
-  { n: '02', title: 'Plan', text: 'A personalised roadmap: profile building, testing timeline and a balanced university list.' },
-  { n: '03', title: 'Build', text: 'Projects, leadership and research that create a distinctive, coherent profile.' },
-  { n: '04', title: 'Apply', text: 'Essays, recommendations, forms and interviews — reviewed, polished and submitted on time.' },
-  { n: '05', title: 'Launch', text: 'Offer evaluation, scholarships, visas and pre-departure preparation.' },
+  { n: '01', title: 'Consult', text: 'A free session to understand the student’s marks, interests and goals.' },
+  { n: '02', title: 'Plan', text: 'A personalised roadmap: courses, entrance exams and a shortlist of colleges.' },
+  { n: '03', title: 'Prepare', text: 'Entrance exam guidance, documents and scholarship applications in order.' },
+  { n: '04', title: 'Apply', text: 'Hassle-free applications and support through every counselling round.' },
+  { n: '05', title: 'Join', text: 'Confirmed admission, fee and scholarship guidance, and a smooth start.' },
 ];
 
 const faqSchema = {
@@ -39,46 +40,44 @@ const faqSchema = {
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow" data-reveal>College admissions consulting</p>
-        <h1 data-reveal style="--d:.08s">Your path to the <span class="hl">right university</span>, mapped with clarity.</h1>
+        <p class="eyebrow" data-reveal>Estd. 2013 · Trusted admissions partner</p>
+        <h1 data-reveal style="--d:.08s">Design your future with the <span class="hl">right college</span>.</h1>
         <p class="lead" data-reveal style="--d:.16s">
-          CollegeMedha guides ambitious students and their families through every step of admissions — from choosing a direction to
-          accepting the offer — in India and around the world.
+          Navigate the complexities of college admissions with one of India’s most trusted educational consultants —
+          professional guidance for over a decade, now as CollegeMedha.
         </p>
         <div class="hero-actions" data-reveal style="--d:.24s">
-          <a href="/contact/" class="btn">Book a free consultation <Icon name="arrow" size={18} /></a>
-          <a href="/services/" class="btn btn--ghost">Explore services</a>
+          <a href="/contact/" class="btn">Apply now for {SITE.admissionsYear} <Icon name="arrow" size={18} /></a>
+          <a href="/services/" class="btn btn--ghost">Our expertise</a>
         </div>
-        <ul class="hero-points" data-reveal style="--d:.32s">
-          <li><Icon name="check" size={18} /> Grades 8–12</li>
-          <li><Icon name="check" size={18} /> Undergraduate & postgraduate</li>
-          <li><Icon name="check" size={18} /> Online, worldwide</li>
-        </ul>
+        <dl class="hero-stats" data-reveal style="--d:.32s">
+          {STATS.slice(0, 2).map((st) => (<div><dt>{st.label}</dt><dd>{st.value}</dd></div>))}
+        </dl>
       </div>
       <div class="hero-media" data-reveal style="--d:.12s">
         <div class="hero-frame">
           <Image src={hero} alt="Smiling student planning college applications at a desk with a laptop and notebook" widths={[400, 640, 980]} sizes="(max-width: 900px) 90vw, 480px" loading="eager" fetchpriority="high" />
         </div>
         <div class="float float--a">
-          <span class="float-icon"><Icon name="pen" size={20} /></span>
-          <div><strong>Essay review</strong><span>Draft 3 · ready to submit</span></div>
+          <span class="float-icon"><Icon name="award" size={20} /></span>
+          <div><strong>Award winner</strong><span>Consultant Award 2024</span></div>
         </div>
         <div class="float float--b">
           <Chevrons size={34} />
-          <div><strong>Your roadmap</strong><span>Discover → Plan → Apply</span></div>
+          <div><strong>Your roadmap</strong><span>Consult → Plan → Apply</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- DESTINATIONS MARQUEE -->
-  <section class="dest" aria-label="Study destinations we support">
+  <section class="dest" aria-label="Associated partner institutions">
     <div class="container dest-inner">
-      <p class="dest-label">Admissions guidance for</p>
+      <p class="dest-label">Associated partners</p>
       <div class="marquee">
         <ul class="marquee-track">
-          {[...destinations, ...destinations].map((d, i) => (
-            <li aria-hidden={i >= destinations.length ? 'true' : undefined}><Icon name="globe" size={16} /> {d}</li>
+          {[...PARTNERS, ...PARTNERS].map((d, i) => (
+            <li aria-hidden={i >= PARTNERS.length ? 'true' : undefined}><Icon name="building" size={16} /> {d}</li>
           ))}
         </ul>
       </div>
@@ -90,10 +89,10 @@ const faqSchema = {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Why CollegeMedha</p>
-        <h2 data-reveal style="--d:.08s">Admissions have changed. Your strategy should too.</h2>
+        <h2 data-reveal style="--d:.08s">A decade of shaping careers</h2>
         <p class="lead" data-reveal style="--d:.16s">
-          Top universities receive more applications than ever. Grades alone no longer set students apart — a clear story, smart
-          choices and well-crafted applications do.
+          We bridge the gap between your aspirations and world-class institutions. Since 2013 we’ve guided thousands of students
+          into the right course at the right college.
         </p>
       </div>
       <div class="pillars">
@@ -114,8 +113,8 @@ const faqSchema = {
       <div class="services-head">
         <div class="section-head">
           <p class="eyebrow" data-reveal>What we do</p>
-          <h2 data-reveal style="--d:.08s">End-to-end admissions support</h2>
-          <p class="lead" data-reveal style="--d:.16s">Choose a complete programme or the specific support you need.</p>
+          <h2 data-reveal style="--d:.08s">End-to-end educational consulting</h2>
+          <p class="lead" data-reveal style="--d:.16s">From the first conversation to your first day on campus.</p>
         </div>
         <a href="/services/" class="btn btn--ghost" data-reveal>All services <Icon name="arrow" size={18} /></a>
       </div>
@@ -137,18 +136,22 @@ const faqSchema = {
     <div class="container split">
       <div class="split-media" data-reveal>
         <Image src={session} alt="Admissions counsellor reviewing an application with a student and parent" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+        <div class="award">
+          <span class="award-icon"><Icon name="award" size={26} /></span>
+          <div><strong>Winner</strong><span>Consultant 2024</span></div>
+        </div>
       </div>
       <div class="split-copy">
-        <p class="eyebrow" data-reveal>Personal guidance</p>
-        <h2 data-reveal style="--d:.08s">A dedicated mentor, from first meeting to final offer</h2>
+        <p class="eyebrow" data-reveal>Award-winning guidance</p>
+        <h2 data-reveal style="--d:.08s">Recognised for exceptional service</h2>
         <p class="lead" data-reveal style="--d:.16s">
-          Families work with one experienced counsellor who keeps everyone aligned — students, parents and school.
+          Named Consultant Award Winner 2024 for exceptional service and student placement outcomes across India.
         </p>
         <ul class="checks" data-reveal style="--d:.24s">
-          <li><Icon name="check" size={20} /> Regular one-on-one sessions with clear action items</li>
-          <li><Icon name="check" size={20} /> Shared timeline so no deadline is ever missed</li>
-          <li><Icon name="check" size={20} /> Parent check-ins and transparent progress updates</li>
-          <li><Icon name="check" size={20} /> Unlimited essay feedback within your programme</li>
+          <li><Icon name="check" size={20} /> 5000+ students placed in the right course</li>
+          <li><Icon name="check" size={20} /> Authorised partner to 14 leading institutions</li>
+          <li><Icon name="check" size={20} /> One-on-one sessions for students and parents</li>
+          <li><Icon name="check" size={20} /> Support through every counselling round</li>
         </ul>
       </div>
     </div>
@@ -159,8 +162,8 @@ const faqSchema = {
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-reveal>How it works</p>
-        <h2 data-reveal style="--d:.08s">A proven five-step process</h2>
-        <p class="lead" data-reveal style="--d:.16s">Structured, transparent and paced around your school year.</p>
+        <h2 data-reveal style="--d:.08s">A simple five-step process</h2>
+        <p class="lead" data-reveal style="--d:.16s">Structured, transparent and timed around the admission calendar.</p>
       </div>
       <ol class="steps">
         {steps.map((s, i) => (
@@ -182,26 +185,27 @@ const faqSchema = {
         <Image src={online} alt="Student in a live online mentoring session with a counsellor" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
       <div class="split-copy">
-        <p class="eyebrow" data-reveal>Anywhere, any time zone</p>
-        <h2 data-reveal style="--d:.08s">Expert counselling that fits around school</h2>
+        <p class="eyebrow" data-reveal>Office, video or WhatsApp</p>
+        <h2 data-reveal style="--d:.08s">Counselling that fits around your schedule</h2>
         <p class="lead" data-reveal style="--d:.16s">
-          Live online sessions, shared documents and quick feedback loops mean families anywhere get the same high-touch guidance.
+          Meet us at our office, on a video call or simply on WhatsApp — families anywhere get the same personal guidance.
         </p>
         <div class="mini-stats" data-reveal style="--d:.24s">
           <div><Icon name="clock" size={22} /><strong>Flexible scheduling</strong><span>Evenings & weekends</span></div>
-          <div><Icon name="globe" size={22} /><strong>Global reach</strong><span>8+ study destinations</span></div>
+          <div><Icon name="chat" size={22} /><strong>Quick answers</strong><span>Chat with us on WhatsApp</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CAMPUS BANNER -->
-  <section class="campus" aria-label="Dream big">
+  <section class="campus" aria-label="Admissions open">
     <Image src={campus} alt="" class="campus-bg" widths={[800, 1200, 1464]} sizes="100vw" loading="lazy" />
     <div class="campus-shade" aria-hidden="true"></div>
     <div class="container campus-copy" data-reveal>
-      <h2>Aim higher. Apply smarter.</h2>
-      <p>From Ivy League and Russell Group universities to India’s top institutions — we help students find where they’ll thrive, and get there.</p>
+      <h2>Your future deserves the best guidance.</h2>
+      <p>Admissions for the {SITE.admissionsYear} academic session are now open. Don’t leave your education to chance.</p>
+      <a href="/contact/" class="btn btn--light">Consult for free <Icon name="arrow" size={18} /></a>
     </div>
   </section>
 
@@ -241,9 +245,17 @@ const faqSchema = {
   .hl { color: var(--navy-700); background: linear-gradient(90deg, var(--red) 0 33%, var(--sky) 33% 66%, var(--green) 66%) no-repeat 0 92% / 100% 0.12em; padding-bottom: 0.04em; }
   .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
-  .hero-points { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; margin: 2rem 0 0; color: var(--muted); font-size: 0.95rem; font-weight: 550; }
-  .hero-points li { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .hero-points :global(svg) { color: var(--green); }
+  .hero-stats { display: flex; gap: 2.5rem; margin: 2.5rem 0 0; }
+  .hero-stats div { display: flex; flex-direction: column-reverse; padding-left: 1rem; border-left: 3px solid var(--sky); }
+  .hero-stats div:first-child { border-color: var(--red); }
+  .hero-stats dd { margin: 0; font-size: 2.25rem; font-weight: 800; line-height: 1.1; color: var(--navy-900); letter-spacing: -0.03em; }
+  .hero-stats dt { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .split-media { position: relative; }
+  .award { position: absolute; left: 1.25rem; bottom: 1.25rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.2rem; border-radius: 14px; background: var(--navy-900); color: #c9d3ea; box-shadow: var(--shadow); line-height: 1.25; }
+  .award strong { display: block; color: #fff; font-size: 1.15rem; }
+  .award span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .award-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgb(255 255 255 / 0.1); color: #ffd166; }
+  .campus-copy .btn { margin-top: 0.75rem; }
 
   .hero-media { position: relative; max-width: 480px; justify-self: end; width: 100%; }
   .hero-frame { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 5; }
@@ -265,7 +277,7 @@ const faqSchema = {
   .dest-inner { display: flex; align-items: center; gap: 2rem; padding-block: 1.4rem; }
   .dest-label { margin: 0; flex: none; font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .marquee { overflow: hidden; flex: 1; min-width: 0; width: 100%; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .marquee-track { display: flex; gap: 2.75rem; width: max-content; list-style: none; margin: 0; padding: 0; animation: scroll 32s linear infinite; }
+  .marquee-track { display: flex; gap: 2.75rem; width: max-content; list-style: none; margin: 0; padding: 0; animation: scroll 60s linear infinite; }
   .marquee-track li { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--navy-800); white-space: nowrap; }
   .marquee-track :global(svg) { color: var(--sky); }
   .marquee:hover .marquee-track { animation-play-state: paused; }
