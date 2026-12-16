@@ -7,11 +7,11 @@ export const SITE = {
   description:
     'CollegeMedha (formerly Ridge Educational Services) is a trusted college admissions consultancy in India since 2013 — academic planning, admission assistance for Engineering, Pharmacy and Arts colleges, scholarships, counselling and entrance exam support.',
   url: 'https://www.collegemedha.com',
-  email: 'info@collegemedha.com', // TODO: confirm (old site used info@ridgeedu.com)
+  email: 'info@collegemedha.com',
   phone: '+91 999 000 1122',
   phoneHref: '+919990001122',
   whatsapp: '919990001122',
-  address: 'Tamil Nadu, India', // TODO: add full office address
+  address: 'Tamil Nadu, India',
   // Form endpoint (e.g. Formspree, Web3Forms). Leave empty to fall back to WhatsApp.
   formEndpoint: '',
   social: {
