@@ -5,9 +5,9 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const steps = [
-  { n: '01', title: 'Consult', when: 'Step 1', text: 'A free session with our experts to understand the student’s marks, interests, budget and family goals. We listen first.', items: ['Free consultation', 'Strengths & interest assessment', 'Goal-setting with student and parents'] },
-  { n: '02', title: 'Plan', when: 'Step 2', text: 'A personalised roadmap with the right courses, entrance exams and a shortlist of colleges that fit.', items: ['Personalised admission roadmap', 'Course & career mapping', 'College shortlist'] },
-  { n: '03', title: 'Prepare', when: 'Step 3', text: 'Entrance exam guidance, certificates and documents in order, and scholarship applications ready.', items: ['Entrance exam support', 'Document checklist', 'Scholarship applications'] },
+  { n: '01', title: 'Consult', when: 'Any time', text: 'A free session with our experts to understand the student’s marks, interests, budget and family goals. We listen first.', items: ['Free consultation', 'Strengths & interest assessment', 'Goal-setting with student and parents'] },
+  { n: '02', title: 'Plan', when: 'Class 10 to 12', text: 'A personalised roadmap with the right courses, entrance exams and a shortlist of colleges that fit.', items: ['Personalised admission roadmap', 'Course & career mapping', 'College shortlist'] },
+  { n: '03', title: 'Prepare', when: 'Class 12', text: 'Entrance exam guidance, certificates and documents in order, and scholarship applications ready.', items: ['Entrance exam support', 'Document checklist', 'Scholarship applications'] },
   { n: '04', title: 'Apply', when: 'Admission season', text: 'Hassle-free application processing and step-by-step guidance through every counselling round.', items: ['Application filing', 'Counselling-round guidance', 'Coordination with colleges'] },
   { n: '05', title: 'Join', when: 'Admission confirmed', text: 'We help families confirm the seat, understand fees and scholarships, and start college with confidence.', items: ['Fee & scholarship guidance', 'Admission confirmation', 'Smooth start on campus'] },
 ];
@@ -28,16 +28,16 @@ const schema = {
 ---
 <BaseLayout
   title="Our Admissions Process"
-  description="CollegeMedha's five-step admissions process — Consult, Plan, Prepare, Apply, Join — and what to focus on from Class 10 to admission day."
+  description="CollegeMedha's five-step admissions process (Consult, Plan, Prepare, Apply, Join) and what to focus on from Class 10 to admission day."
   schema={[schema]}
 >
-  <PageHero eyebrow="Our process" title="A clear plan, from first conversation to first day on campus" lead="Five structured stages, timed around the admission calendar, so you always know what comes next." />
+  <PageHero title="A clear plan, from first conversation to first day on campus" lead="Five structured stages, timed around the admission calendar, so you always know what comes next." />
 
   <section class="section">
     <div class="container">
       <ol class="timeline">
         {steps.map((s) => (
-          <li class="step" data-reveal>
+          <li class="step">
             <div class="marker"><span>{s.n}</span></div>
             <div class="card">
               <p class="when">{s.when}</p>
@@ -54,12 +54,11 @@ const schema = {
   <section class="section section--dark">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow" data-reveal>Class by class</p>
-        <h2 data-reveal style="--d:.08s">When to focus on what</h2>
+        <h2>When to focus on what, class by class</h2>
       </div>
       <div class="grades">
-        {timeline.map((t, i) => (
-          <div class="grade" data-reveal style={`--d:${i * 0.08}s`}>
+        {timeline.map((t) => (
+          <div class="grade">
             <h3>{t.grade}</h3>
             <p>{t.focus}</p>
           </div>
@@ -68,30 +67,35 @@ const schema = {
     </div>
   </section>
 
-  <CtaBand title="Not sure where to start?" text="Tell us your class and goals — we will suggest the right next step in a free consultation." />
+  <CtaBand title="Not sure where to start?" text="Tell us your class and goals and we will suggest the right next step in a free consultation." />
 </BaseLayout>
 
 <style>
-  .timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 880px; position: relative; }
-  .timeline::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--red), var(--sky), var(--green)); opacity: 0.35; }
-  .step { display: grid; grid-template-columns: 56px 1fr; gap: 1.75rem; padding-bottom: 2rem; }
-  .marker span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--navy-700); color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 0 0 0 6px #fff; position: relative; }
-  .card { padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: box-shadow 0.5s var(--ease), transform 0.5s var(--ease); }
-  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
-  .when { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sky); margin-bottom: 0.4rem; }
-  .card h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
-  .card > p { color: var(--muted); }
+  .timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 860px; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: var(--line); }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 1.75rem; padding-bottom: 2.75rem; }
+  .step:last-child { padding-bottom: 0; }
+  .marker span { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--navy-700); color: #fff; font-family: var(--font-display); font-weight: 700; box-shadow: 0 0 0 8px var(--bg); }
+  .card { padding-top: 0.5rem; }
+  .when { font-weight: 600; color: var(--sky); margin-bottom: 0.25rem; }
+  .card h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: 0.4rem; }
+  .card > p { color: var(--muted); max-width: 60ch; }
   .card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .card li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--surface); font-size: 0.9rem; font-weight: 550; }
+  .card li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 1rem; font-weight: 500; }
   .card li :global(svg) { color: var(--green); }
-  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .grade { padding: 1.75rem; border-radius: var(--radius); background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
-  .grade p { margin: 0; font-size: 0.97rem; }
-  @media (max-width: 900px) { .grades { grid-template-columns: 1fr 1fr; } }
+  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid rgb(255 255 255 / 0.14); }
+  .grade { padding: 1.75rem 1.5rem 0 0; }
+  .grade + .grade { padding-left: 1.5rem; border-left: 1px solid rgb(255 255 255 / 0.14); }
+  .grade p { margin: 0; }
+  @media (max-width: 900px) {
+    .grades { grid-template-columns: 1fr 1fr; gap: 1.5rem 0; }
+    .grade:nth-child(3) { border-left: 0; padding-left: 0; }
+  }
   @media (max-width: 560px) {
     .grades { grid-template-columns: 1fr; }
-    .step { grid-template-columns: 1fr; gap: 0.75rem; }
-    .timeline::before { display: none; }
-    .card { padding: 1.5rem; }
+    .grade, .grade + .grade { border-left: 0; padding-left: 0; }
+    .step { grid-template-columns: 44px 1fr; gap: 1rem; }
+    .marker span { width: 44px; height: 44px; }
+    .timeline::before { left: 21px; }
   }
 </style>

@@ -1,0 +1,22 @@
+---
+// Mobile-only bottom bar: one-tap call and WhatsApp, the way most families reach us.
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+const text = encodeURIComponent('Hi CollegeMedha, I would like a free admission consultation.');
+---
+<nav class="bar" aria-label="Quick contact">
+  <a href={`tel:${SITE.phoneHref}`}><Icon name="phone" size={22} /> Call us</a>
+  <a href={`https://wa.me/${SITE.whatsapp}?text=${text}`} class="wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={22} /> WhatsApp</a>
+</nav>
+<style>
+  .bar { display: none; }
+  @media (max-width: 760px) {
+    .bar {
+      position: fixed; inset: auto 0 0; z-index: var(--z-actionbar); display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line);
+    }
+    a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; background: var(--navy-700); color: #fff; }
+    a.wa { background: #128c4a; }
+    :global(body) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+</style>

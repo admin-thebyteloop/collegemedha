@@ -9,8 +9,8 @@ import grads from '../assets/images/graduates.jpg';
 
 const values = [
   { icon: 'shield', title: 'Certified expertise', text: 'An authorised admissions partner to leading institutions across Tamil Nadu and beyond.' },
-  { icon: 'chart', title: 'Data driven', text: 'Predictive college placement insights matched to each student’s marks, interests and budget.' },
-  { icon: 'award', title: 'Award winning', text: 'Consultant Award Winner 2024 for exceptional service and student placement outcomes across India.' },
+  { icon: 'chart', title: 'Data driven', text: 'College suggestions matched to each student’s marks, interests and budget.' },
+  { icon: 'award', title: 'Award winning', text: 'Consultant Award Winner 2024 for service to students and families.' },
   { icon: 'heart', title: 'Student first', text: 'Honest advice and calm, step-by-step support for students and parents alike.' },
 ];
 ---
@@ -19,67 +19,61 @@ const values = [
   description="CollegeMedha, formerly Ridge Educational Services, has guided 5000+ students into the right colleges since 2013. Award-winning, authorised admissions partner in India."
 >
   <PageHero
-    eyebrow="About CollegeMedha"
+    kicker="Formerly Ridge Educational Services"
     title="A decade of shaping careers"
-    lead="Established in 2013 as Ridge Educational Services, we have become a leading beacon for students seeking quality higher education. Today we continue that work as CollegeMedha."
+    lead="Since 2013 we have helped students and parents choose the right course and college. Today we continue that work as CollegeMedha."
   />
 
   <section class="section">
     <div class="container split">
-      <div>
-        <p class="eyebrow" data-reveal>Our story</p>
-        <h2 data-reveal style="--d:.08s">We bridge the gap between your aspirations and world-class institutions</h2>
-        <p data-reveal style="--d:.12s">
-          We don’t just process applications; we architect careers through personalised mentorship and deep industry
-          connections. Over more than ten years, 5000+ students have trusted us with one of the biggest decisions of their lives.
+      <div class="prose">
+        <h2>We bridge the gap between your goals and the right institution</h2>
+        <p>
+          We don’t just process applications. We plan careers through one-on-one mentorship and long relationships with
+          colleges. Over more than ten years, 5000+ students have trusted us with one of the biggest decisions of their lives.
         </p>
-        <h3 data-reveal style="--d:.14s">Why “Medha”?</h3>
-        <p data-reveal style="--d:.16s">
+        <h3>Why “Medha”?</h3>
+        <p>
           <em>Medha</em> is the Sanskrit word for intellect and wisdom. It captures what we believe every student brings to the
-          table — and what we help them express to the colleges that matter to them.
+          table, and what we help them express to the colleges that matter to them.
         </p>
-        <p data-reveal style="--d:.2s">
-          Our logo’s three rising chevrons represent the journey we take together: discovering who you are, building a profile
-          you’re proud of, and rising to the college that fits you best.
+        <p>
+          The three rising chevrons in our logo stand for the journey we take together: discovering who you are, building a
+          profile you’re proud of, and rising to the college that fits you best.
         </p>
       </div>
-      <div class="media" data-reveal>
+      <div class="media">
         <Image src={session} alt="CollegeMedha counsellor working with a student and parent" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
     </div>
   </section>
 
   <section class="section section--surface">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow" data-reveal>Our mission</p>
-        <h2 data-reveal style="--d:.08s">Help every student find — and secure — the right course at the right college.</h2>
-      </div>
-      <div class="values">
-        {values.map((v, i) => (
-          <article class="value" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="v-icon"><Icon name={v.icon} size={24} /></span>
-            <h3>{v.title}</h3>
-            <p>{v.text}</p>
-          </article>
+    <div class="container mission">
+      <h2>Our mission is simple: help every student find and secure the right course at the right college.</h2>
+      <dl class="values">
+        {values.map((v) => (
+          <div class="value">
+            <dt><span class="v-icon"><Icon name={v.icon} size={24} /></span>{v.title}</dt>
+            <dd>{v.text}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 
   <section class="section">
-    <div class="container split split--rev">
-      <div class="media" data-reveal>
-        <Image src={grads} alt="Graduates celebrating by throwing their caps in the air" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+    <div class="container record">
+      <div class="media media--wide">
+        <Image src={grads} alt="Graduates celebrating by throwing their caps in the air" widths={[640, 1024, 1464]} sizes="(max-width: 1200px) 92vw, 1100px" loading="lazy" />
       </div>
-      <div>
-        <p class="eyebrow" data-reveal>Our track record</p>
-        <h2 data-reveal style="--d:.08s">10+ years. 5000+ success stories.</h2>
-        <p class="lead" data-reveal style="--d:.16s">
-          Every student has a unique path to greatness. We combine deep admissions knowledge with genuine mentorship, so
-          students join not just a college, but the right one for their future.
+      <div class="record-copy">
+        <h2>10+ years. 5000+ success stories.</h2>
+        <p class="lead">
+          We combine deep admissions knowledge with genuine mentorship, so students join not just a college, but the right one
+          for their future.
         </p>
-        <a href="/process/" class="btn" data-reveal style="--d:.24s">See how we work <Icon name="arrow" size={18} /></a>
+        <a href="/process/" class="text-link">See how we work</a>
       </div>
     </div>
   </section>
@@ -88,17 +82,27 @@ const values = [
 </BaseLayout>
 
 <style>
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
-  .split--rev .media { order: -1; }
-  .media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 3 / 2.3; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+  .prose p { max-width: 62ch; }
+  .prose h3 { margin-top: 2rem; }
+  .media { border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 4 / 5; }
   .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-  .value { padding: 2rem; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-  .value:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-  .v-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--navy-50); color: var(--navy-700); margin-bottom: 1.25rem; }
-  .value p { color: var(--muted); margin: 0; }
-  .btn { margin-top: 1rem; }
-  h3 { margin-top: 1.5rem; }
-  @media (max-width: 960px) { .values { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .split--rev .media { order: 0; } }
+  .mission { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .mission h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 2.5rem; margin: 0; }
+  .value dt { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 650; font-size: 1.2rem; color: var(--navy-900); margin-bottom: 0.4rem; }
+  .v-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: #fff; color: var(--navy-700); border: 1px solid var(--line); }
+  .value dd { margin: 0; color: var(--muted); }
+  .record { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+  .media--wide { aspect-ratio: 21 / 8; }
+  .record-copy { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem 4rem; align-items: start; }
+  .record-copy .lead { margin: 0; }
+  .record-copy .text-link { grid-column: 2; justify-self: start; }
+  @media (max-width: 900px) {
+    .split, .mission, .record-copy { grid-template-columns: 1fr; }
+    .record-copy .text-link { grid-column: 1; }
+    .media { aspect-ratio: 4 / 3; }
+    .media--wide { aspect-ratio: 16 / 9; }
+  }
   @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
 </style>

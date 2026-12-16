@@ -30,18 +30,20 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="container bottom">
-    <p>© {year} {SITE.name} (formerly {SITE.formerly}). Excellence as standard.</p>
+    <p>© {year} {SITE.name} (formerly {SITE.formerly}).</p>
     <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
   </div>
 </footer>
 <style>
-  .footer { background: var(--navy-950); color: #aab6d3; padding-top: clamp(3.5rem, 8vw, 5.5rem); font-size: 0.95rem; }
+  .footer { background: var(--navy-950); color: var(--on-dark-muted); padding-top: clamp(3.5rem, 8vw, 5.5rem); font-size: 0.95rem; }
   .grid { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.3fr; gap: 2.5rem; }
   .about p { margin-top: 1.25rem; max-width: 34ch; }
-  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: #fff; margin-bottom: 1.1rem; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #fff; margin-bottom: 0.75rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  li { min-height: 44px; display: flex; align-items: center; }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; }
   a { transition: color 0.2s; }
-  ul a:hover { color: #fff; }
+  ul a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 3.5rem; padding-block: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.08); }
   .bottom p { margin: 0; font-size: 0.875rem; }
   .stripe { display: flex; gap: 6px; }

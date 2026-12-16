@@ -20,32 +20,33 @@ const schema = {
   schema={[schema]}
 >
   <PageHero
-    eyebrow="Associated partners"
-    title="Trusted by leading institutions"
-    lead="As an authorised admissions partner, we work directly with respected colleges — so students get accurate information and a smoother admission process."
+    title="Our partner colleges"
+    lead="As an authorised admissions partner, we work directly with respected colleges, so students get accurate information and a smoother admission."
   />
 
   <section class="section">
     <div class="container">
       <ul class="grid">
-        {PARTNERS.map((p, i) => (
-          <li class="card" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+        {PARTNERS.map((p) => (
+          <li class="card">
             <span class="mono" aria-hidden="true">{p.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('')}</span>
             <span class="name">{p}</span>
           </li>
         ))}
       </ul>
-      <p class="note" data-reveal>Not on the list? We advise on the best-fit college for every student, partner or not.</p>
+      <p class="note">Not on the list? We advise on the best-fit college for every student, partner or not.</p>
     </div>
   </section>
 
-  <section class="band">
-    <Image src={campus} alt="" class="band-bg" widths={[800, 1200, 1464]} sizes="100vw" loading="lazy" />
-    <div class="band-shade" aria-hidden="true"></div>
-    <div class="container band-copy" data-reveal>
-      <h2>Engineering · Pharmacy · Arts & Science</h2>
-      <p>Get honest, side-by-side guidance on courses, fees, placements and campus life before you decide.</p>
-      <a href="/contact/" class="btn btn--light">Talk to a counsellor <Icon name="arrow" size={18} /></a>
+  <section class="section section--surface">
+    <div class="container band">
+      <div class="band-media">
+        <Image src={campus} alt="A college campus in Tamil Nadu with students walking between buildings" widths={[640, 960, 1280]} sizes="(max-width: 900px) 92vw, 620px" loading="lazy" />
+      </div>
+      <div>
+        <h2>Engineering, Pharmacy, Arts and Science</h2>
+        <p class="lead">Get honest, side-by-side guidance on courses, fees, placements and campus life before you decide.</p>
+      </div>
     </div>
   </section>
 
@@ -53,19 +54,13 @@ const schema = {
 </BaseLayout>
 
 <style>
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-  .card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; }
-  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
-  .mono { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--navy-50); color: var(--navy-700); font-weight: 800; letter-spacing: 0.02em; }
-  .card:nth-child(3n + 1) .mono { box-shadow: inset 0 -3px 0 var(--red); }
-  .card:nth-child(3n + 2) .mono { box-shadow: inset 0 -3px 0 var(--sky); }
-  .card:nth-child(3n) .mono { box-shadow: inset 0 -3px 0 var(--green); }
-  .name { font-weight: 650; color: var(--navy-900); line-height: 1.35; }
-  .note { margin-top: 2rem; color: var(--muted); text-align: center; }
-  .band { position: relative; isolation: isolate; overflow: hidden; min-height: 420px; display: grid; align-items: center; margin-bottom: var(--section); }
-  .band-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .band-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(7 20 48 / 0.9), rgb(7 20 48 / 0.35)); }
-  .band-copy { color: #dbe3f5; padding-block: 4rem; }
-  .band-copy h2 { color: #fff; max-width: 18ch; }
-  .band-copy p { max-width: 50ch; font-size: 1.125rem; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r-panel); background: #fff; }
+  .mono { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 999px; background: var(--navy-50); color: var(--navy-700); font-family: var(--font-display); font-weight: 700; }
+  .name { font-weight: 600; color: var(--navy-900); line-height: 1.35; }
+  .note { margin: 2rem 0 0; color: var(--muted); }
+  .band { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .band-media { border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 4 / 3; }
+  .band-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .band { grid-template-columns: 1fr; } }
 </style>

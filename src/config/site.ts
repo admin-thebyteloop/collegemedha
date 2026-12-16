@@ -5,7 +5,7 @@ export const SITE = {
   founded: 2013,
   tagline: 'Creating the future, one student at a time.',
   description:
-    'CollegeMedha (formerly Ridge Educational Services) is a trusted college admissions consultancy in India since 2013 — academic planning, admission assistance for Engineering, Pharmacy and Arts colleges, scholarships, counselling and entrance exam support.',
+    'CollegeMedha (formerly Ridge Educational Services) is a trusted college admissions consultancy in India since 2013. We offer academic planning, admission assistance for Engineering, Pharmacy and Arts colleges, scholarships, counselling and entrance exam support.',
   url: 'https://www.collegemedha.com',
   email: 'info@collegemedha.com',
   phone: '+91 999 000 1122',

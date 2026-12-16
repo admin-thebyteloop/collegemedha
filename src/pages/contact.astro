@@ -13,37 +13,52 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="Contact Us — Free Admission Consultation"
-  description={`Book a free admission consultation with CollegeMedha. Admissions for the ${SITE.admissionsYear} academic session are now open — our experts will call you with a personalised roadmap.`}
+  title="Contact Us: Free Admission Consultation"
+  description={`Book a free admission consultation with CollegeMedha. Admissions for the ${SITE.admissionsYear} academic session are now open. Our experts will call you with a personalised roadmap.`}
   schema={[schema]}
 >
-  <PageHero eyebrow="Get started" title="Your future deserves the best guidance" lead={`Admissions for the ${SITE.admissionsYear} academic session are now open. Share a few details and our experts will contact you with a personalised roadmap.`} />
+  <PageHero kicker={`Admissions ${SITE.admissionsYear} open`} title="Book a free consultation" lead="Share a few details and our experts will contact you with a personalised roadmap." />
 
   <section class="section contact-section">
     <div class="container grid">
-      <form class="form" id="consult-form" action={SITE.formEndpoint || undefined} method="POST" data-whatsapp={SITE.whatsapp} data-reveal>
+      <form class="form" id="consult-form" action={SITE.formEndpoint || undefined} method="POST" data-whatsapp={SITE.whatsapp}>
         <div class="row2">
-          <label>Full name<input name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+91 …" required pattern="[0-9+ ()-]{8,}" /></label>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">Mobile number</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ()\-]{10,}" aria-describedby="f-phone-hint" />
+            <p class="hint" id="f-phone-hint">10-digit mobile number. WhatsApp preferred.</p>
+          </div>
         </div>
         <div class="row2">
-          <label>Email <span class="opt">(optional)</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
-          <label>Academic interest
-            <select name="interest" required>
+          <div class="field">
+            <label for="f-email">Email <span class="opt">(optional)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="f-interest">Academic interest</label>
+            <select id="f-interest" name="interest" required>
               {INTERESTS.map((i) => <option>{i}</option>)}
             </select>
-          </label>
+          </div>
         </div>
-        <label>Message <span class="opt">(optional)</span><textarea name="message" rows="4" placeholder="Class, marks, preferred colleges or anything else we should know."></textarea></label>
-        <button class="btn" type="submit">Request session <Icon name="arrow" size={18} /></button>
-        <p class="note">We respect your privacy and never share your details.</p>
+        <div class="field">
+          <label for="f-msg">Message <span class="opt">(optional)</span></label>
+          <textarea id="f-msg" name="message" rows="4" aria-describedby="f-msg-hint"></textarea>
+          <p class="hint" id="f-msg-hint">Class, marks, preferred colleges or anything else we should know.</p>
+        </div>
+        <button class="btn" type="submit">Book free consultation <Icon name="arrow" size={18} /></button>
+        <p class="note">We never share your details. {!SITE.formEndpoint && 'Your request opens in WhatsApp so you can send it to us directly.'}</p>
       </form>
 
-      <aside class="info" data-reveal style="--d:.1s">
+      <aside class="info">
         <h2>Quick contact</h2>
         <ul>
           <li><span class="i"><Icon name="phone" size={20} /></span><div><strong>Phone</strong><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></div></li>
-          <li><span class="i"><Icon name="chat" size={20} /></span><div><strong>WhatsApp</strong><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Chat with an expert</a></div></li>
+          <li><span class="i"><Icon name="whatsapp" size={20} /></span><div><strong>WhatsApp</strong><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">Chat with an expert</a></div></li>
           <li><span class="i"><Icon name="mail" size={20} /></span><div><strong>Email</strong><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div></li>
           <li><span class="i"><Icon name="pin" size={20} /></span><div><strong>Office</strong><span>{SITE.address}</span></div></li>
         </ul>
@@ -72,27 +87,31 @@ const schema = {
 </script>
 
 <style>
-  .contact-section { padding-top: 0; }
+  .contact-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
   .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-panel); background: #fff; border: 1px solid var(--line); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  label { display: grid; gap: 0.45rem; font-size: 0.9rem; font-weight: 650; color: var(--navy-900); }
-  .opt { font-weight: 450; color: var(--muted); }
+  .field { display: grid; gap: 0.4rem; align-content: start; }
+  label { font-weight: 600; color: var(--navy-900); }
+  .opt { font-weight: 400; color: var(--muted); }
+  .hint { margin: 0; font-size: 0.95rem; color: var(--muted); }
   input, select, textarea {
-    font: inherit; font-weight: 450; font-size: 1rem; color: var(--ink); padding: 0.85rem 1rem; border-radius: var(--radius-sm);
-    border: 1.5px solid var(--line); background: var(--surface); transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; width: 100%;
+    font: inherit; font-size: 1.0625rem; color: var(--ink); min-height: 52px; padding: 0.75rem 1rem; border-radius: var(--r-input);
+    border: 1.5px solid #9aa6bf; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); background: #fff; box-shadow: 0 0 0 4px rgb(30 143 225 / 0.15); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgb(26 127 207 / 0.35); }
+  input:user-invalid { border-color: var(--red); }
   textarea { resize: vertical; }
   .btn { justify-self: start; }
-  .note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-  .info { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-lg); background: var(--navy-950); color: #c9d3ea; position: sticky; top: 100px; }
+  .note { margin: 0; font-size: 0.95rem; color: var(--muted); }
+  .info { padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--r-panel); background: var(--navy-950); color: var(--on-dark-muted); position: sticky; top: 96px; }
   .info h2 { color: #fff; font-size: 1.5rem; }
-  .info ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.4rem; }
+  .info ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
   .info li { display: flex; gap: 1rem; align-items: flex-start; }
-  .info .i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: rgb(255 255 255 / 0.08); color: #9fc3ff; }
-  .info strong { display: block; color: #fff; font-size: 0.95rem; }
-  .info a:hover { color: #fff; }
+  .info .i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); color: #fff; }
+  .info strong { display: block; color: #fff; }
+  .info a { color: var(--on-dark); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 4px; }
+  .info a:hover { color: #fff; text-decoration-color: #fff; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .info { position: static; } }
-  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } .btn { justify-self: stretch; } }
 </style>

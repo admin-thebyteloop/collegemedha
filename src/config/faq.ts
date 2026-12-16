@@ -5,7 +5,7 @@ export const FAQ = [
   },
   {
     q: 'Which colleges do you work with?',
-    a: 'We are an authorised admissions partner for leading institutions including PPG, Rathinam, Hindusthan, Karpagam, Sri Shakthi, JCT, RVS and more — and we advise on the best fit for each student, partner or not.',
+    a: 'We are an authorised admissions partner for leading institutions including PPG, Rathinam, Hindusthan, Karpagam, Sri Shakthi, JCT, RVS and more. We advise on the best fit for each student, partner or not.',
   },
   {
     q: 'When should we contact CollegeMedha?',
@@ -17,6 +17,6 @@ export const FAQ = [
   },
   {
     q: 'Is the first consultation really free?',
-    a: 'Yes. Share a few details and our counsellors will call you for a free session with a personalised roadmap — no obligation.',
+    a: 'Yes. Share a few details and our counsellors will call you for a free session with a personalised roadmap. There is no obligation.',
   },
 ];

@@ -13,5 +13,5 @@ export const PARTNERS = [
   'JCT Institutions',
   'Sri Shakthi Institute of Engineering and Technology',
   'Adithya Institute of Technology',
-  'KIT – Kalaignar Karunanidhi Institute of Technology',
+  'KIT, Kalaignar Karunanidhi Institute of Technology',
 ];
