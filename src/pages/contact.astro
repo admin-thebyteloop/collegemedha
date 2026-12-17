@@ -17,11 +17,11 @@ const schema = {
   description={`Book a free admission consultation with CollegeMedha. Admissions for the ${SITE.admissionsYear} academic session are now open. Our experts will call you with a personalised roadmap.`}
   schema={[schema]}
 >
-  <PageHero kicker={`Admissions ${SITE.admissionsYear} open`} title="Book a free consultation" lead="Share a few details and our experts will contact you with a personalised roadmap." />
+  <PageHero kicker={`Admissions ${SITE.admissionsYear} open`} soft={2} title="Book a free consultation" lead="Share a few details and our experts will contact you with a personalised roadmap." />
 
-  <section class="section contact-section">
+  <section class="section contact-section frame">
     <div class="container grid">
-      <form class="form" id="consult-form" action={SITE.formEndpoint || undefined} method="POST" data-whatsapp={SITE.whatsapp}>
+      <form class="form" data-reveal id="consult-form" action={SITE.formEndpoint || undefined} method="POST" data-whatsapp={SITE.whatsapp}>
         <div class="row2">
           <div class="field">
             <label for="f-name">Full name</label>
@@ -50,11 +50,11 @@ const schema = {
           <textarea id="f-msg" name="message" rows="4" aria-describedby="f-msg-hint"></textarea>
           <p class="hint" id="f-msg-hint">Class, marks, preferred colleges or anything else we should know.</p>
         </div>
-        <button class="btn" type="submit">Book free consultation <Icon name="arrow" size={18} /></button>
+        <button class="btn submit" type="submit"><span class="tile" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span><span class="lbl">Book free consultation</span></button>
         <p class="note">We never share your details. {!SITE.formEndpoint && 'Your request opens in WhatsApp so you can send it to us directly.'}</p>
       </form>
 
-      <aside class="info">
+      <aside class="info dark" data-reveal style="--d:120ms">
         <h2>Quick contact</h2>
         <ul>
           <li><span class="i"><Icon name="phone" size={20} /></span><div><strong>Phone</strong><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></div></li>
@@ -89,29 +89,34 @@ const schema = {
 <style>
   .contact-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
   .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-panel); background: #fff; border: 1px solid var(--line); }
+  .form { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--line); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .field { display: grid; gap: 0.4rem; align-content: start; }
-  label { font-weight: 600; color: var(--navy-900); }
+  label { font-family: var(--font-display); font-weight: 500; color: var(--ink); }
   .opt { font-weight: 400; color: var(--muted); }
   .hint { margin: 0; font-size: 0.95rem; color: var(--muted); }
   input, select, textarea {
     font: inherit; font-size: 1.0625rem; color: var(--ink); min-height: 52px; padding: 0.75rem 1rem; border-radius: var(--r-input);
     border: 1.5px solid #9aa6bf; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
   }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgb(26 127 207 / 0.35); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(26 127 207 / 0.35); }
   input:user-invalid { border-color: var(--red); }
   textarea { resize: vertical; }
-  .btn { justify-self: start; }
+  .submit { justify-self: start; padding: 0; gap: 0; min-height: 52px; background: transparent; }
+  .submit .tile { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); transition: transform 0.4s var(--ease); }
+  .submit .lbl { display: grid; align-items: center; height: 52px; padding: 0 2rem; background: var(--accent); }
+  .submit:hover { background: transparent; }
+  .submit:hover .tile { transform: translateX(4px) rotate(45deg); }
+  .submit:hover .lbl { background: var(--accent-600); }
   .note { margin: 0; font-size: 0.95rem; color: var(--muted); }
-  .info { padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: var(--r-panel); background: var(--navy-950); color: var(--on-dark-muted); position: sticky; top: 96px; }
+  .info { padding: clamp(1.5rem, 4vw, 2.25rem); position: sticky; top: 104px; }
   .info h2 { color: #fff; font-size: 1.5rem; }
   .info ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
   .info li { display: flex; gap: 1rem; align-items: flex-start; }
-  .info .i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); color: #fff; }
+  .info .i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; background: var(--accent); color: #fff; }
   .info strong { display: block; color: #fff; }
   .info a { color: var(--on-dark); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 4px; }
   .info a:hover { color: #fff; text-decoration-color: #fff; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .info { position: static; } }
-  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } .btn { justify-self: stretch; } }
+  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } .submit { justify-self: stretch; } .submit .lbl { flex: 1; justify-content: center; } }
 </style>

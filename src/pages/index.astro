@@ -2,32 +2,61 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import Split from '../components/Split.astro';
+import CtaButton from '../components/CtaButton.astro';
+import Trust from '../components/Trust.astro';
 import { SERVICES } from '../config/services';
+import { SERVICE_IMAGES } from '../config/images';
 import { FAQ } from '../config/faq';
 import { PARTNERS } from '../config/partners';
 import { SITE } from '../config/site';
-import hero from '../assets/images/hero-student.jpg';
-import session from '../assets/images/counselling-session.jpg';
-import campus from '../assets/images/campus.jpg';
+import heroStudent from '../assets/images/g/hero-student-girl.jpg';
+import heroFamily from '../assets/images/g/counsellor-family.jpg';
+import heroConsultant from '../assets/images/g/consultant.jpg';
+import valuesImg from '../assets/images/g/student-smile.jpg';
 
-const facts = [
-  { value: '2013', label: 'Guiding families since' },
-  { value: '5000+', label: 'Students placed' },
-  { value: '14', label: 'Partner colleges' },
-  { value: '2024', label: 'Consultant award winner' },
+const promises = [
+  'Honest advice matched to marks, interests and budget',
+  'Direct links with 14 partner colleges',
+  'Scholarship and fee guidance for every family',
+  'Support through every counselling round',
+];
+
+const statement =
+  'Since 2013, we have guided more than 5000 students and their parents to the right course at the right college, with honest advice, one-on-one mentorship and direct partnerships with leading institutions.';
+const statementWords = statement.split(' ');
+
+const why = [
+  { icon: 'seal-check', title: 'Certified expertise', text: 'An authorised admissions partner to leading institutions, so the information you get is accurate and current.' },
+  { icon: 'chart', title: 'Data driven', text: 'College suggestions matched to each student’s marks, interests and budget, not to whoever pays us most.' },
+  { icon: 'user', title: 'Personal mentorship', text: 'One-on-one sessions for students and parents, with a counsellor who knows your file and answers your calls.' },
+  { icon: 'award', title: 'Award winning', text: 'Consultant Award Winner 2024 for service to students and families across Tamil Nadu.' },
 ];
 
 const steps = [
-  { title: 'Consult', text: 'A free session to understand marks, interests and budget.' },
-  { title: 'Plan', text: 'Courses, entrance exams and a shortlist of colleges that fit.' },
-  { title: 'Prepare', text: 'Exam guidance, documents and scholarship applications.' },
-  { title: 'Apply', text: 'Applications filed and support through every counselling round.' },
-  { title: 'Join', text: 'Seat confirmed, fees understood, a confident first day.' },
+  { icon: 'chats-circle', title: 'Consult', text: 'A free session to understand marks, interests, budget and what the family hopes for.' },
+  { icon: 'map-trifold', title: 'Plan', text: 'Courses, entrance exams and a shortlist of colleges that genuinely fit.' },
+  { icon: 'exam', title: 'Prepare', text: 'Exam guidance, documents in order and scholarship applications ready.' },
+  { icon: 'files', title: 'Apply', text: 'Applications filed and support through every counselling round.' },
+  { icon: 'graduation-cap', title: 'Join', text: 'Seat confirmed, fees understood and a confident first day on campus.' },
 ];
 
-const monogram = (p: string) => p.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+const stats = [
+  { n: 10, suffix: '+', label: 'Years guiding students and families' },
+  { n: 5000, suffix: '+', label: 'Students placed in the right college' },
+  { n: 14, suffix: '', label: 'Partner colleges across Tamil Nadu' },
+];
+
+const values = [
+  { icon: 'handshake', title: 'Built on trust', text: 'Clear fees, honest shortlists and no pressure to pick a partner college.' },
+  { icon: 'target', title: 'Focused on fit', text: 'The right course matters more than the best-known name.' },
+  { icon: 'users-three', title: 'Parents included', text: 'Every big decision is explained to the whole family.' },
+  { icon: 'clock', title: 'On the calendar', text: 'We track every deadline so nothing is missed.' },
+];
+
+const marquee = ['Engineering', 'Pharmacy', 'Arts & Science', 'Scholarships', 'Counselling', 'Entrance exams'];
+const monogram = (p: string) => p.replace(/[^A-Za-z ]/g, '').split(' ').filter((w) => w.length > 2 || /^[A-Z]+$/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 const featuredPartners = PARTNERS.slice(1, 9);
-const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi CollegeMedha, I would like a free admission consultation.')}`;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -37,138 +66,227 @@ const faqSchema = {
 ---
 <BaseLayout schema={[faqSchema]}>
   <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
+  <section class="hero dark frame">
+    <div class="container hero-top">
       <div class="hero-copy">
-        <p class="kicker"><Icon name="seal" size={22} /> Admission counselling since 2013</p>
-        <h1>Design your future with the <span class="hl">right college.</span></h1>
-        <p class="lead">Trusted guidance for Engineering, Pharmacy and Arts &amp; Science admissions across Tamil Nadu and India.</p>
-        <div class="actions">
-          <a href="/contact/" class="btn">Book free consultation <Icon name="arrow" size={18} /></a>
-          <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp us</a>
+        <p class="kicker" data-reveal="fade">CollegeMedha admission counselling</p>
+        <Split as="h1" text="Design your future with the right college" />
+        <div class="hero-actions" data-reveal style="--d:500ms">
+          <CtaButton href="/contact/" label="Book free consultation" />
+          <Trust dark />
         </div>
       </div>
-      <figure class="hero-media">
-        <Image src={hero} alt="A Class 12 student smiling at his desk while planning college applications" widths={[420, 680, 980]} sizes="(max-width: 900px) 88vw, 460px" loading="eager" fetchpriority="high" />
-        <figcaption class="award">
-          <span class="award-icon"><Icon name="award" size={24} /></span>
-          <span><strong>Award winner</strong>Consultant 2024</span>
-        </figcaption>
+      <ul class="promises">
+        {promises.map((p, i) => (
+          <li data-reveal="right" style={`--d:${300 + i * 90}ms`}><Icon name="check-circle" size={22} /> {p}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="container hero-media">
+      <figure class="hm hm-1" data-reveal style="--d:200ms">
+        <div data-parallax="0.05" data-max="28"><Image src={heroStudent} alt="A Class 12 student holding her notebooks, ready to plan her admission" widths={[360, 560, 744]} sizes="(max-width: 760px) 70vw, 30vw" loading="eager" fetchpriority="high" /></div>
+      </figure>
+      <figure class="hm hm-2" data-reveal style="--d:320ms">
+        <div data-parallax="-0.04" data-max="28"><Image src={heroFamily} alt="A CollegeMedha counsellor showing college options on a laptop to a student and his mother" widths={[480, 800, 1261]} sizes="(max-width: 760px) 90vw, 36vw" loading="eager" /></div>
+      </figure>
+      <figure class="hm hm-3" data-reveal style="--d:440ms">
+        <div data-parallax="0.07" data-max="28"><Image src={heroConsultant} alt="A senior CollegeMedha consultant explaining admission options" widths={[360, 560, 747]} sizes="(max-width: 760px) 70vw, 30vw" loading="eager" /></div>
       </figure>
     </div>
   </section>
 
-  <!-- Trust facts -->
-  <section class="facts" aria-label="CollegeMedha at a glance">
-    <dl class="container facts-row">
-      {facts.map((f) => (
-        <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
-      ))}
-    </dl>
-  </section>
-
-  <!-- Services -->
-  <section class="section">
-    <div class="container services">
-      <div class="services-intro">
-        <h2>Everything a family needs to choose well</h2>
-        <p>From the first conversation to your first day on campus, one experienced team guides you through every step.</p>
-        <a href="/services/" class="text-link">Explore services</a>
+  <!-- About statement -->
+  <section class="about frame">
+    <div class="container about-inner">
+      <p class="kicker kicker--center" data-reveal="fade">About CollegeMedha</p>
+      <p class="statement" data-scrub>
+        {statementWords.map((w, i) => <Fragment><span class="w">{w}</span>{i < statementWords.length - 1 ? ' ' : ''}</Fragment>)}
+      </p>
+      <div class="about-actions" data-reveal>
+        <CtaButton href="/about/" label="More about us" />
+        <Trust />
       </div>
-      <ul class="service-list">
-        {SERVICES.map((s) => (
-          <li data-reveal>
-            <span class="s-icon"><Icon name={s.icon} size={26} /></span>
-            <div>
-              <h3><a href={`/services/#${s.slug}`}>{s.title}</a></h3>
-              <p>{s.summary}</p>
-            </div>
+    </div>
+    <div class="container">
+      <ul class="partners" aria-label="Some of our partner colleges">
+        {featuredPartners.map((p, i) => (
+          <li data-reveal="fade" style={`--d:${i * 70}ms`}>
+            <span class="mono" aria-hidden="true">{monogram(p)}</span>
+            <span class="pname">{p}</span>
           </li>
         ))}
       </ul>
+      <p class="partners-more"><a href="/partners/" class="text-link">View all {PARTNERS.length} partner colleges</a></p>
     </div>
   </section>
 
-  <!-- Why us -->
-  <section class="section section--surface">
-    <div class="container why">
-      <div class="why-media" data-reveal>
-        <Image src={session} alt="A CollegeMedha counsellor going through college options with a student and parent" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 560px" loading="lazy" />
+  <!-- Services -->
+  <section class="services dark frame glow" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="head-split">
+        <div>
+          <p class="kicker" data-reveal="fade">Our services</p>
+          <Split text="Guidance designed for every step" soft={2} id="svc-title" />
+        </div>
+        <p data-reveal>From the first conversation to the first day on campus, one experienced team stays with you.</p>
       </div>
-      <div class="why-copy">
-        <h2>A decade of shaping careers</h2>
-        <p class="lead">We don’t just process applications. We help each student find the course and college where they will truly do well.</p>
-        <ul class="checks">
-          <li><Icon name="shield" size={24} /><span><strong>Certified expertise.</strong> Authorised admissions partner to leading institutions.</span></li>
-          <li><Icon name="chart" size={24} /><span><strong>Data driven.</strong> College recommendations matched to marks, interests and budget.</span></li>
-          <li><Icon name="user" size={24} /><span><strong>Personal mentorship.</strong> One-on-one sessions for students and parents.</span></li>
+    </div>
+    <div class="slider" data-slider>
+      <ul class="track" data-track>
+        {SERVICES.map((s, i) => (
+          <li class="card" data-reveal style={`--d:${i * 80}ms`}>
+            <a href={`/services/#${s.slug}`}>
+              <Image src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} widths={[360, 560, 794]} sizes="(max-width: 760px) 80vw, 400px" loading="lazy" />
+              <span class="card-body">
+                <span class="chip" aria-hidden="true"><Icon name={s.icon} size={22} /></span>
+                <span class="card-title">{s.title}</span>
+                <span class="card-text">{s.summary}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="container slider-foot">
+        <p>Helping families choose with clarity, confidence and no last-minute panic.</p>
+        <div class="arrows">
+          <button type="button" data-prev aria-label="Previous service"><Icon name="caret-left" size={20} /></button>
+          <button type="button" data-next aria-label="Next service"><Icon name="caret-right" size={20} /></button>
+        </div>
+        <CtaButton href="/services/" label="All services" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CollegeMedha -->
+  <section class="why dark frame">
+    <div class="container">
+      <div class="why-head">
+        <p class="kicker kicker--center" data-reveal="fade">Why CollegeMedha</p>
+        <Split text="The values behind every admission" soft={2} />
+        <p data-reveal>We combine admissions knowledge, honest advice and patient mentorship to help each student land where they will do well.</p>
+      </div>
+      <div class="why-grid" data-grow>
+        {why.map((w, i) => (
+          <article class={`why-card wc-${i + 1}`} data-reveal style={`--d:${i * 90}ms`}>
+            <span class="w-icon" aria-hidden="true"><Icon name={w.icon} size={22} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))}
+        <figure class="why-img">
+          <Image src={heroFamily} alt="" widths={[480, 800]} sizes="(max-width: 900px) 90vw, 380px" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+  <div class="band-wrap">
+    <div class="container">
+      <div class="band" data-reveal="zoom">
+        <Split text="Let’s plan your admission together" class="band-title" />
+        <CtaButton href="/contact/" label="Talk to a counsellor" variant="light" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <section class="marquee" aria-label="Courses and support we cover">
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+          {marquee.map((m) => <li>{m}</li>)}
         </ul>
-      </div>
+      ))}
     </div>
   </section>
 
   <!-- Process -->
-  <section class="section section--dark">
+  <section class="process dark frame glow">
     <div class="container">
-      <div class="section-head">
-        <h2>Five clear steps to admission</h2>
-        <p>Timed around the admission calendar, so you always know what comes next.</p>
+      <div class="head-split">
+        <div>
+          <p class="kicker" data-reveal="fade">Our process</p>
+          <Split text="Five clear steps to admission" soft={1} />
+        </div>
+        <p data-reveal>Timed around the admission calendar, so you always know what comes next.</p>
       </div>
       <ol class="steps">
         {steps.map((s, i) => (
-          <li data-reveal>
-            <span class="n" aria-hidden="true">{i + 1}</span>
+          <li class={`step st-${i + 1}`} data-reveal style={`--d:${i * 110}ms`}>
+            <span class="st-top"><span class="st-icon" aria-hidden="true"><Icon name={s.icon} size={34} /></span><span class="st-n">0{i + 1}</span></span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </li>
         ))}
       </ol>
-      <a href="/process/" class="text-link light">See the full process</a>
+      <p class="process-more"><a href="/process/" class="text-link">See the full process</a></p>
     </div>
   </section>
-
-  <!-- Partners -->
-  <section class="section">
+  <div class="band-wrap">
     <div class="container">
-      <div class="section-head">
-        <h2>Associated with leading colleges</h2>
-        <p>As an authorised admissions partner, we work directly with respected institutions for accurate information and a smoother process.</p>
-      </div>
-      <ul class="partners">
-        {featuredPartners.map((p) => (
-          <li data-reveal><span class="mono" aria-hidden="true">{monogram(p)}</span><span>{p}</span></li>
+      <dl class="stats" data-reveal="zoom">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd><span data-count={s.n}>{s.n}</span>{s.suffix}</dd>
+          </div>
         ))}
-      </ul>
-      <p class="more"><a href="/partners/" class="text-link">View all {PARTNERS.length} partner colleges</a></p>
+      </dl>
     </div>
-  </section>
+  </div>
 
-  <!-- Admissions open -->
-  <section class="banner" aria-labelledby="open-title">
-    <Image src={campus} alt="" class="banner-bg" widths={[800, 1200, 1464]} sizes="100vw" loading="lazy" />
-    <div class="container banner-copy">
-      <h2 id="open-title">Admissions for {SITE.admissionsYear} are now open</h2>
-      <p>Your future deserves the best guidance. Talk to us before you decide.</p>
-      <div class="actions">
-        <a href="/contact/" class="btn btn--light">Book free consultation <Icon name="arrow" size={18} /></a>
+  <!-- Values split -->
+  <section class="values-sec frame">
+    <div class="values-grid">
+      <div class="values-copy dark">
+        <div class="values-inner">
+          <p class="kicker" data-reveal="fade">Our promise to parents</p>
+          <Split text="A calmer admission season" soft={1} />
+          <ul class="values">
+            {values.map((v, i) => (
+              <li data-reveal style={`--d:${i * 90}ms`}>
+                <span class="v-icon" aria-hidden="true"><Icon name={v.icon} size={20} /></span>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+      <figure class="values-img">
+        <div data-parallax="0.1" data-max="56"><Image src={valuesImg} alt="A smiling college student with her backpack" widths={[480, 793]} sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" /></div>
+      </figure>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section">
+  <section class="section faq-sec frame">
     <div class="container faq-grid">
       <div class="faq-intro">
-        <h2>Questions parents often ask</h2>
-        <p>Still unsure? Call <a class="text-link" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or message us on WhatsApp.</p>
+        <p class="kicker" data-reveal="fade">Our FAQ</p>
+        <Split text="Questions parents often ask" soft={2} />
+        <p data-reveal>Still unsure? Call <a class="text-link" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> or message us on WhatsApp.</p>
       </div>
       <div class="faq">
         {FAQ.map((f, i) => (
-          <details open={i === 0}>
-            <summary>{f.q}<span class="pm" aria-hidden="true"><Icon name="plus" size={18} class="i-plus" /><Icon name="minus" size={18} class="i-minus" /></span></summary>
+          <details open={i === 0} data-reveal style={`--d:${i * 70}ms`}>
+            <summary>{f.q}<span class="pm" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
             <p>{f.a}</p>
           </details>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="closing dark frame glow">
+    <div class="container closing-inner">
+      <p class="kicker" data-reveal="fade">Admissions {SITE.admissionsYear} are open</p>
+      <div class="closing-row">
+        <Split text="Your future deserves the best guidance" soft={2} />
+        <div class="closing-actions" data-reveal style="--d:200ms">
+          <CtaButton href="/contact/" label="Get started" />
+          <Trust dark />
+        </div>
       </div>
     </div>
   </section>
@@ -176,106 +294,192 @@ const faqSchema = {
 
 <style>
   /* Hero */
-  .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem); background: linear-gradient(180deg, var(--navy-50), var(--bg)); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .hl { color: var(--navy-700); background: linear-gradient(90deg, var(--red) 0 33.3%, var(--sky) 33.3% 66.6%, var(--green) 66.6%) no-repeat 0 100% / 100% 0.11em; padding-bottom: 0.06em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .hero-media { position: relative; margin: 0; justify-self: end; width: 100%; max-width: 460px; animation: settle 0.9s var(--ease) both; }
-  .hero-media :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
-  .award { position: absolute; left: -1.5rem; bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.2rem 0.85rem 0.85rem; border-radius: var(--r-panel); background: var(--navy-900); color: var(--on-dark-muted); font-size: 0.95rem; line-height: 1.25; box-shadow: var(--shadow); }
-  .award strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1.05rem; }
-  .award-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgb(255 255 255 / 0.1); color: #ffd36b; }
-  @keyframes settle { from { opacity: 0; transform: translateY(12px); } }
-  @media (prefers-reduced-motion: reduce) { .hero-media { animation: none; } }
+  .hero { padding-top: clamp(3.5rem, 8vw, 6.5rem); background: linear-gradient(var(--night) 0 72%, var(--bg) 72% 100%); }
+  .hero::before { height: 72%; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+  .hero h1 { margin-bottom: 0; max-width: 13ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--night-line); }
+  .promises { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.85rem; justify-self: end; }
+  .promises li { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--on-dark); font-size: 1.1rem; line-height: 1.4; }
+  .promises :global(svg) { flex: none; color: var(--accent-on-dark); margin-top: 1px; }
+  .hero-media { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(1rem, 2.5vw, 2.25rem); align-items: start; margin-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .hm { margin: 0; overflow: hidden; }
+  .hm > div { will-change: transform; }
+  .hm :global(img) { width: 100%; object-fit: cover; transform: scale(1.16); }
+  .hm-1 :global(img), .hm-3 :global(img) { aspect-ratio: 4 / 5.2; }
+  .hm-2 { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .hm-2 :global(img) { aspect-ratio: 4 / 3.4; }
 
-  /* Facts */
-  .facts { border-block: 1px solid var(--line); background: #fff; }
-  .facts-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 0; }
-  .facts-row div { display: flex; flex-direction: column-reverse; gap: 0.1rem; padding: 1.5rem 1.25rem; }
-  .facts-row div + div { border-left: 1px solid var(--line); }
-  .facts-row dd { margin: 0; font-family: var(--font-display); font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; color: var(--navy-900); line-height: 1.1; }
-  .facts-row dt { color: var(--muted); font-size: 1rem; }
+  /* About */
+  .about { padding-block: clamp(4rem, 8vw, 6rem) 0; }
+  .about-inner { display: grid; justify-items: center; text-align: center; }
+  .statement { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: -0.03em; font-weight: 450; color: var(--ink); max-width: 30ch; margin-bottom: 2.5rem; }
+  .about-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem 2rem; }
+  .partners { list-style: none; margin: clamp(3.5rem, 7vw, 5.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .partners li { display: flex; align-items: center; gap: 0.9rem; min-height: 120px; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-family: var(--font-display); font-weight: 500; color: var(--ink); line-height: 1.3; transition: background 0.3s; }
+  .partners li:nth-child(4n) { border-right: 0; }
+  .partners li:hover { background: var(--surface); }
+  .mono { display: grid; place-items: center; flex: none; width: 44px; height: 44px; background: var(--night); color: #fff; font-weight: 600; font-size: 0.95rem; transition: background 0.3s; }
+  .partners li:nth-child(3n + 1) .mono { box-shadow: inset 0 -3px var(--red); }
+  .partners li:nth-child(3n + 2) .mono { box-shadow: inset 0 -3px var(--sky); }
+  .partners li:nth-child(3n) .mono { box-shadow: inset 0 -3px var(--green); }
+  .partners li:hover .mono { background: var(--accent); }
+  .partners-more { text-align: center; padding-block: 2rem clamp(4rem, 8vw, 6rem); margin: 0; }
 
-  /* Services */
-  .services { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .services-intro { position: sticky; top: 110px; }
-  .services-intro p { color: var(--muted); }
-  .service-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-  .service-list li { display: grid; gap: 0.9rem; }
-  .s-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--navy-50); color: var(--navy-700); }
-  .service-list h3 { margin-bottom: 0.35rem; }
-  .service-list h3 a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px; transition: background-size 0.3s var(--ease); }
-  .service-list h3 a:hover { background-size: 100% 1.5px; }
-  .service-list p { color: var(--muted); margin: 0; }
+  /* Services slider */
+  .services { padding-block: var(--section); }
+  .slider { position: relative; }
+  .track {
+    list-style: none; margin: 0; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 0 max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+    scroll-padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 clamp(270px, 30vw, 390px); scroll-snap-align: start; }
+  .card a { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; color: #fff; }
+  .card :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .card a:hover :global(img) { transform: scale(1.06); }
+  .card a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(6 13 34 / 0.55) 60%, rgb(6 13 34 / 0.95) 100%); }
+  .card-body { position: absolute; z-index: 1; inset: auto 0 0; padding: 1.5rem; display: grid; gap: 0.4rem; }
+  .chip { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.5rem; background: rgb(255 255 255 / 0.12); border: 1px solid rgb(255 255 255 / 0.2); backdrop-filter: blur(6px); transition: background 0.3s; }
+  .card a:hover .chip { background: var(--accent); border-color: var(--accent); }
+  .card-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+  .card-text { color: var(--on-dark); font-size: 1.02rem; line-height: 1.45; max-width: 30ch; }
+  .slider-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+  .slider-foot p { margin: 0; max-width: 34ch; }
+  .slider-foot :global(.cta-btn) { justify-self: end; }
+  .arrows { display: flex; gap: 0.75rem; }
+  .arrows button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); cursor: pointer; transition: background 0.2s, opacity 0.2s; }
+  .arrows button:hover { background: var(--accent-on-dark); }
+  .arrows button:disabled { opacity: 0.35; cursor: default; background: #fff; }
 
   /* Why */
-  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
-  .why-media :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
-  .checks { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
-  .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 0.9rem; align-items: start; }
-  .checks :global(svg) { color: var(--navy-700); margin-top: 2px; }
-  .checks span { color: var(--muted); }
-  .checks strong { color: var(--ink); }
+  .why { padding-block: 0 clamp(8rem, 14vw, 11rem); border-top: 1px solid var(--night-line); }
+  .why-head { text-align: center; display: grid; justify-items: center; padding-top: var(--section); margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .why-head h2 { max-width: 16ch; }
+  .why-head p { max-width: 52ch; }
+  .why-grid { --grow: 1; position: relative; display: grid; grid-template-columns: 1fr minmax(0, 0.8fr) 1fr; grid-template-rows: auto auto; gap: 1rem; }
+  .why-card { padding: clamp(1.5rem, 2.5vw, 2rem); background: var(--night-2); border: 1px solid var(--night-line); }
+  .wc-1 { grid-area: 1 / 1; } .wc-2 { grid-area: 1 / 3; } .wc-3 { grid-area: 2 / 1; } .wc-4 { grid-area: 2 / 3; }
+  .w-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 2.5rem; background: rgb(255 255 255 / 0.06); color: #fff; }
+  .why-card p { margin: 0; }
+  .why-img { grid-area: 1 / 2 / 3 / 3; margin: 0; overflow: hidden; transform: scale(calc(0.6 + var(--grow) * 0.4)); opacity: calc(0.4 + var(--grow) * 0.6); transform-origin: center; }
+  .why-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 55% center; }
 
-  /* Steps: a real sequence, so numbers carry meaning */
-  .steps { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-  .steps li { position: relative; padding-top: 3.75rem; }
-  .steps li::before { content: ''; position: absolute; top: 21px; left: 52px; right: -1rem; height: 1px; background: rgb(255 255 255 / 0.18); }
-  .steps li:last-child::before { display: none; }
-  .n { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.35); color: #fff; font-family: var(--font-display); font-weight: 650; }
-  .steps li:first-child .n { background: var(--red); border-color: var(--red); }
-  .steps p { margin: 0; font-size: 1.05rem; }
-  .text-link.light { color: #fff; text-decoration-color: rgb(255 255 255 / 0.5); }
-  .text-link.light:hover { text-decoration-color: #fff; }
+  /* Accent band overlapping dark and white */
+  .band-wrap { background: linear-gradient(var(--night) 0 50%, var(--bg) 50%); }
+  .band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 5vw, 4rem); background: var(--accent); color: #fff; }
+  .band :global(.band-title) { color: #fff; margin: 0; max-width: 14ch; font-size: clamp(2rem, 4.2vw, 3.4rem); }
 
-  /* Partners */
-  .partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0.75rem; }
-  .partners li { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; border-radius: var(--r-panel); background: var(--surface); font-family: var(--font-display); font-weight: 550; color: var(--navy-900); line-height: 1.3; }
-  .mono { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--navy-700); font-weight: 700; font-size: 0.95rem; }
-  .more { margin-top: 1.75rem; }
+  /* Marquee */
+  .marquee { overflow: hidden; background: var(--surface); padding-block: clamp(1.75rem, 3.5vw, 2.75rem); margin-top: clamp(4rem, 8vw, 6rem); }
+  .marquee-track { display: flex; width: max-content; }
+  .marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .marquee li { display: flex; align-items: center; font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+  .marquee li::after { content: ''; width: 0.22em; height: 0.22em; margin-inline: 0.6em; background: var(--accent); }
+  .marquee li:nth-child(3n + 1)::after { background: var(--red); }
+  .marquee li:nth-child(3n + 2)::after { background: var(--sky); }
+  .marquee li:nth-child(3n)::after { background: var(--green); }
+  :global(.motion) .marquee-track { animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
-  /* Banner */
-  .banner { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: clamp(420px, 48vw, 560px); }
-  .banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .banner::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(8 22 52 / 0.92) 0%, rgb(8 22 52 / 0.55) 55%, rgb(8 22 52 / 0.1) 100%); }
-  .banner-copy { padding-block: clamp(2.5rem, 6vw, 4.5rem); color: var(--on-dark); }
-  .banner-copy h2 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 18ch; }
-  .banner-copy p { font-size: 1.2rem; max-width: 46ch; }
-  .banner .actions { margin-top: 1.25rem; }
+  /* Process */
+  .process { padding-block: var(--section) clamp(8rem, 14vw, 11rem); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .step { display: flex; flex-direction: column; min-height: 300px; padding: clamp(1.5rem, 2vw, 1.85rem); border: 1px solid var(--night-line); background: rgb(255 255 255 / 0.015); transition: border-color 0.3s, background 0.3s; }
+  .step:hover { border-color: rgb(93 180 245 / 0.5); background: rgb(93 180 245 / 0.05); }
+  .st-2 { margin-top: 2rem; } .st-3 { margin-top: 4rem; } .st-4 { margin-top: 6rem; } .st-5 { margin-top: 8rem; }
+  .st-top { display: flex; justify-content: space-between; align-items: start; margin-bottom: auto; padding-bottom: 2.5rem; }
+  .st-icon { color: var(--accent-on-dark); }
+  .st-n { font-family: var(--font-display); font-size: 0.95rem; color: var(--on-dark-muted); }
+  .step h3 { font-size: 1.45rem; font-weight: 500; }
+  .step p { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .process-more { margin: 2.5rem 0 0; }
+
+  /* Stats band */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem); background: var(--accent); color: #fff; }
+  .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem; padding: 0.5rem clamp(1rem, 2.5vw, 2.5rem); }
+  .stats div + div { border-left: 1px solid rgb(255 255 255 / 0.25); }
+  .stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.25rem); font-weight: 400; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+  .stats dt { font-size: 1.05rem; line-height: 1.35; max-width: 22ch; color: rgb(255 255 255 / 0.92); }
+
+  /* Values split */
+  .values-sec { margin-top: clamp(4rem, 8vw, 6rem); }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
+  .values-copy { display: flex; justify-content: flex-end; }
+  .values-inner { width: 100%; max-width: calc(var(--container) / 2); padding: var(--section) clamp(2rem, 4vw, 4rem) var(--section) var(--gutter); }
+  .values { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 2rem; }
+  .v-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem; background: var(--accent); color: #fff; }
+  .values h3 { font-size: 1.3rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .values p { margin: 0; font-size: 1.02rem; }
+  .values-img { margin: 0; overflow: hidden; position: relative; }
+  .values-img > div { position: absolute; inset: -60px 0; }
+  .values-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
   /* FAQ */
-  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .faq-intro p { color: var(--muted); }
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .faq-intro { position: sticky; top: 120px; }
+  .faq-intro p:not(.kicker) { color: var(--muted); }
   .faq { border-top: 1px solid var(--line); }
   details { border-bottom: 1px solid var(--line); }
-  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 1.1rem 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--navy-900); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 64px; padding: 1.4rem 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; letter-spacing: -0.015em; color: var(--ink); }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--navy-700); }
-  .pm { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy-50); color: var(--navy-700); }
-  .pm :global(.i-minus), details[open] .pm :global(.i-plus) { display: none; }
-  details[open] .pm :global(.i-minus) { display: block; }
-  details p { margin: 0 0 1.25rem; color: var(--muted); max-width: 62ch; }
+  summary:hover { color: var(--accent); }
+  .pm { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); color: var(--ink); transition: transform 0.4s var(--ease), background 0.3s, color 0.3s; }
+  details[open] .pm { transform: rotate(45deg); background: var(--accent); color: #fff; }
+  details p { margin: 0 0 1.5rem; color: var(--muted); max-width: 62ch; }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
+    details[open]::details-content { block-size: auto; }
+  }
+
+  /* Closing */
+  .closing { padding-block: clamp(5rem, 10vw, 8rem); }
+  .closing-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+  .closing h2 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); margin: 0; max-width: 14ch; }
+  .closing-actions { display: grid; gap: 1.5rem; justify-items: start; justify-self: end; }
 
   @media (max-width: 1080px) {
-    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.5rem; }
-    .steps li:nth-child(3)::before { display: none; }
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .st-2, .st-5 { margin-top: 3rem; } .st-3 { margin-top: 6rem; } .st-4 { margin-top: 0; }
+    .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .partners li:nth-child(4n) { border-right: 1px solid var(--line); }
+    .partners li:nth-child(2n) { border-right: 0; }
   }
   @media (max-width: 900px) {
-    .hero-grid, .services, .why, .faq-grid { grid-template-columns: minmax(0, 1fr); }
-    .hero-media { justify-self: start; max-width: 420px; }
-    .award { left: 1rem; bottom: 1rem; }
-    .services-intro { position: static; }
-    .facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .facts-row div:nth-child(3) { border-left: 0; }
-    .facts-row div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .hero-top, .closing-row, .faq-grid, .values-grid { grid-template-columns: minmax(0, 1fr); }
+    .promises { justify-self: start; }
+    .closing-actions { justify-self: start; }
+    .faq-intro { position: static; }
+    .why-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .wc-1, .wc-2, .wc-3, .wc-4 { grid-area: auto; }
+    .why-img { grid-area: 1 / 1 / 2 / 3; aspect-ratio: 16 / 10; transform: none; opacity: 1; }
+    .values-inner { max-width: none; padding-right: var(--gutter); }
+    .values-img { min-height: 420px; }
+    .slider-foot { grid-template-columns: 1fr auto; }
+    .slider-foot p { grid-column: 1 / -1; }
+    .slider-foot :global(.cta-btn) { justify-self: end; }
+  }
+  @media (max-width: 760px) {
+    .hero { background: linear-gradient(var(--night) 0 80%, var(--bg) 80% 100%); }
+    .hero::before { height: 80%; }
+    .hero-media { grid-template-columns: 1fr 1fr; }
+    .hm-2 { grid-column: 1 / -1; grid-row: 1; margin-top: 0; }
+    .stats { grid-template-columns: 1fr; }
+    .stats div + div { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.25); }
+    .stats div { padding-block: 1.25rem; }
   }
   @media (max-width: 600px) {
-    .service-list { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-    .steps { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
-    .steps li { padding: 0 0 0 4rem; min-height: 44px; }
-    .steps li::before { display: none; }
-    .facts-row div { padding: 1.1rem 0.9rem; }
-    .facts-row dd { font-size: 1.6rem; }
-    .actions .btn { flex: 1 1 100%; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .st-2, .st-3, .st-4, .st-5 { margin-top: 0; }
+    .step { min-height: 0; }
+    .partners { grid-template-columns: minmax(0, 1fr); }
+    .partners li { border-right: 0 !important; min-height: 84px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-img { grid-area: auto; }
+    .values { grid-template-columns: 1fr; }
+    .band { padding: 2rem 1.5rem; }
   }
 </style>

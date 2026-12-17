@@ -1,0 +1,27 @@
+---
+// Avatar stack + "Trusted by" line.
+import { Image } from 'astro:assets';
+import a1 from '../assets/images/g/avatar-1.jpg';
+import a2 from '../assets/images/g/avatar-2.jpg';
+import a3 from '../assets/images/g/avatar-3.jpg';
+import a4 from '../assets/images/g/avatar-4.jpg';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<div class:list={['trust', { 'trust--dark': dark }]}>
+  <div class="faces" aria-hidden="true">
+    {[a1, a2, a3, a4].map((a) => <Image src={a} alt="" width={48} height={48} loading="lazy" />)}
+  </div>
+  <p><span>Trusted by</span> 5000+ students</p>
+</div>
+<style>
+  .trust { display: flex; align-items: center; gap: 0.9rem; }
+  .faces { display: flex; }
+  .faces :global(img) { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+  .faces :global(img + img) { margin-left: -12px; }
+  p { margin: 0; line-height: 1.25; font-family: var(--font-display); font-weight: 500; color: var(--ink); }
+  p span { display: block; font-weight: 400; font-size: 0.95rem; color: var(--muted); }
+  .trust--dark .faces :global(img) { border-color: var(--night); }
+  .trust--dark p { color: #fff; }
+  .trust--dark p span { color: var(--on-dark-muted); }
+</style>

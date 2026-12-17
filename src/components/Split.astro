@@ -1,0 +1,12 @@
+---
+// Renders a heading whose words rise in one after another when scrolled into view.
+// `soft` = how many trailing words are drawn in a lighter tone.
+interface Props { as?: 'h1' | 'h2' | 'h3' | 'p'; text: string; soft?: number; class?: string; id?: string; delay?: number }
+const { as: Tag = 'h2', text, soft = 0, class: cls, id, delay = 0 } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+<Tag class:list={['split', cls]} id={id} data-split style={delay ? `--d:${delay}ms` : undefined}>
+  {words.map((w, i) => (
+    <Fragment><span class:list={['w', { soft: i >= words.length - soft }]} style={`--i:${i}`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</Fragment>
+  ))}
+</Tag>

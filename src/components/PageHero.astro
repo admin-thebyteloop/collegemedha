@@ -1,18 +1,21 @@
 ---
-import Icon from './Icon.astro';
-interface Props { kicker?: string; title: string; lead: string }
-const { kicker, title, lead } = Astro.props;
+import Split from './Split.astro';
+interface Props { kicker?: string; title: string; lead: string; soft?: number }
+const { kicker, title, lead, soft = 0 } = Astro.props;
 ---
-<section class="page-hero">
+<section class="page-hero dark frame glow">
   <div class="container">
-    {kicker && <p class="kicker"><Icon name="seal" size={20} /> {kicker}</p>}
-    <h1>{title}</h1>
-    <p class="lead">{lead}</p>
-    <slot />
+    {kicker && <p class="kicker" data-reveal="fade">{kicker}</p>}
+    <Split as="h1" text={title} soft={soft} />
+    <div class="row">
+      <p class="lead" data-reveal style="--d:250ms">{lead}</p>
+      <slot />
+    </div>
   </div>
 </section>
 <style>
-  .page-hero { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); background: var(--surface); border-bottom: 1px solid var(--line); }
-  h1 { max-width: 20ch; }
+  .page-hero { padding-block: clamp(4rem, 9vw, 7rem) clamp(3.5rem, 7vw, 5.5rem); }
+  h1 { max-width: 18ch; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; padding-top: 2rem; margin-top: 1rem; border-top: 1px solid var(--night-line); }
   .lead { margin-bottom: 0; }
 </style>

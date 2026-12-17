@@ -1,31 +1,29 @@
 ---
-import Icon from './Icon.astro';
+import Split from './Split.astro';
+import CtaButton from './CtaButton.astro';
+import Trust from './Trust.astro';
 import { SITE } from '../config/site';
 interface Props { title?: string; text?: string }
 const {
-  title = 'Talk to a counsellor, free of charge',
-  text = 'A free, one-on-one session for students and parents. Our experts will contact you with a personalised roadmap.',
+  title = 'Let’s find the college that fits you',
+  text = 'A free, one-on-one session for students and parents. Our counsellors will call you with a personalised roadmap.',
 } = Astro.props;
 ---
-<section class="cta">
+<section class="cta dark frame glow">
   <div class="container inner">
-    <div>
-      <h2>{title}</h2>
-      <p>{text}</p>
-    </div>
-    <div class="actions">
-      <a href="/contact/" class="btn btn--light">Book free consultation <Icon name="arrow" size={18} /></a>
-      <a href={`tel:${SITE.phoneHref}`} class="call"><Icon name="phone" size={20} /> {SITE.phone}</a>
+    <p class="kicker kicker--center" data-reveal="fade">Admissions {SITE.admissionsYear} open</p>
+    <Split text={title} soft={2} />
+    <p class="text" data-reveal>{text}</p>
+    <div class="actions" data-reveal style="--d:150ms">
+      <CtaButton href="/contact/" label="Book free consultation" />
+      <Trust dark />
     </div>
   </div>
 </section>
 <style>
-  .cta { background: var(--navy-700); color: var(--on-dark); padding-block: clamp(3.5rem, 7vw, 5rem); }
-  .inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem; align-items: center; }
-  h2 { color: #fff; margin-bottom: 0.4em; }
-  p { margin: 0; max-width: 48ch; color: var(--on-dark); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; justify-content: flex-end; }
-  .call { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 5px; }
-  .call:hover { text-decoration-color: #fff; }
-  @media (max-width: 860px) { .inner { grid-template-columns: 1fr; } .actions { justify-content: flex-start; } }
+  .cta { padding-block: clamp(5rem, 10vw, 8rem); text-align: center; }
+  .inner { display: grid; justify-items: center; }
+  h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); max-width: 16ch; }
+  .text { max-width: 52ch; margin-inline: auto; font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem 2rem; margin-top: 1.25rem; }
 </style>

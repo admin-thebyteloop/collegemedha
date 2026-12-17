@@ -4,8 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Split from '../components/Split.astro';
 import { PARTNERS } from '../config/partners';
-import campus from '../assets/images/campus.jpg';
+import campus from '../assets/images/g/svc-specialised.jpg';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -20,15 +21,17 @@ const schema = {
   schema={[schema]}
 >
   <PageHero
+    kicker="Partner colleges"
+    soft={2}
     title="Our partner colleges"
     lead="As an authorised admissions partner, we work directly with respected colleges, so students get accurate information and a smoother admission."
   />
 
-  <section class="section">
+  <section class="section frame">
     <div class="container">
       <ul class="grid">
-        {PARTNERS.map((p) => (
-          <li class="card">
+        {PARTNERS.map((p, i) => (
+          <li class="card" data-reveal="fade" style={`--d:${(i % 4) * 70}ms`}>
             <span class="mono" aria-hidden="true">{p.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('')}</span>
             <span class="name">{p}</span>
           </li>
@@ -38,14 +41,15 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section section--surface frame">
     <div class="container band">
-      <div class="band-media">
-        <Image src={campus} alt="A college campus in Tamil Nadu with students walking between buildings" widths={[640, 960, 1280]} sizes="(max-width: 900px) 92vw, 620px" loading="lazy" />
+      <div class="band-media" data-reveal="left">
+        <Image src={campus} alt="Three college students walking and talking on campus" widths={[480, 794]} sizes="(max-width: 900px) 92vw, 620px" loading="lazy" />
       </div>
       <div>
-        <h2>Engineering, Pharmacy, Arts and Science</h2>
-        <p class="lead">Get honest, side-by-side guidance on courses, fees, placements and campus life before you decide.</p>
+        <p class="kicker" data-reveal="fade">Courses we cover</p>
+        <Split text="Engineering, Pharmacy, Arts and Science" soft={2} />
+        <p class="lead" data-reveal>Get honest, side-by-side guidance on courses, fees, placements and campus life before you decide.</p>
       </div>
     </div>
   </section>
@@ -54,13 +58,15 @@ const schema = {
 </BaseLayout>
 
 <style>
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
-  .card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r-panel); background: #fff; }
-  .mono { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 999px; background: var(--navy-50); color: var(--navy-700); font-family: var(--font-display); font-weight: 700; }
-  .name { font-weight: 600; color: var(--navy-900); line-height: 1.35; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .card { display: flex; align-items: center; gap: 1rem; min-height: 112px; padding: 1.25rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background 0.3s; }
+  .card:hover { background: var(--surface); }
+  .mono { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: var(--night); color: #fff; font-family: var(--font-display); font-weight: 600; transition: background 0.3s; }
+  .card:hover .mono { background: var(--accent); }
+  .name { font-family: var(--font-display); font-weight: 500; color: var(--ink); line-height: 1.35; }
   .note { margin: 2rem 0 0; color: var(--muted); }
-  .band { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .band-media { border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 4 / 3; }
+  .band { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .band-media { overflow: hidden; aspect-ratio: 4 / 4.4; }
   .band-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 900px) { .band { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .band { grid-template-columns: 1fr; } .band-media { aspect-ratio: 4 / 3; } }
 </style>

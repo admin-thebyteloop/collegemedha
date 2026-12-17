@@ -4,8 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import session from '../assets/images/counselling-session.jpg';
-import grads from '../assets/images/graduates.jpg';
+import Split from '../components/Split.astro';
+import CtaButton from '../components/CtaButton.astro';
+import session from '../assets/images/g/consultant.jpg';
+import grads from '../assets/images/g/graduation.jpg';
 
 const values = [
   { icon: 'shield', title: 'Certified expertise', text: 'An authorised admissions partner to leading institutions across Tamil Nadu and beyond.' },
@@ -21,39 +23,44 @@ const values = [
   <PageHero
     kicker="Formerly Ridge Educational Services"
     title="A decade of shaping careers"
+    soft={1}
     lead="Since 2013 we have helped students and parents choose the right course and college. Today we continue that work as CollegeMedha."
   />
 
-  <section class="section">
+  <section class="section frame">
     <div class="container split">
       <div class="prose">
-        <h2>We bridge the gap between your goals and the right institution</h2>
-        <p>
+        <p class="kicker" data-reveal="fade">Our story</p>
+        <Split text="We bridge the gap between your goals and the right institution" soft={3} />
+        <p data-reveal>
           We don’t just process applications. We plan careers through one-on-one mentorship and long relationships with
           colleges. Over more than ten years, 5000+ students have trusted us with one of the biggest decisions of their lives.
         </p>
-        <h3>Why “Medha”?</h3>
-        <p>
+        <h3 data-reveal>Why “Medha”?</h3>
+        <p data-reveal>
           <em>Medha</em> is the Sanskrit word for intellect and wisdom. It captures what we believe every student brings to the
           table, and what we help them express to the colleges that matter to them.
         </p>
-        <p>
+        <p data-reveal>
           The three rising chevrons in our logo stand for the journey we take together: discovering who you are, building a
           profile you’re proud of, and rising to the college that fits you best.
         </p>
       </div>
-      <div class="media">
-        <Image src={session} alt="CollegeMedha counsellor working with a student and parent" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+      <div class="media" data-reveal="right">
+        <Image src={session} alt="A senior CollegeMedha consultant explaining admission options" widths={[480, 747]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section dark frame glow">
     <div class="container mission">
-      <h2>Our mission is simple: help every student find and secure the right course at the right college.</h2>
+      <div>
+        <p class="kicker" data-reveal="fade">Our mission</p>
+        <Split text="Help every student find and secure the right course at the right college." soft={4} />
+      </div>
       <dl class="values">
-        {values.map((v) => (
-          <div class="value">
+        {values.map((v, i) => (
+          <div class="value" data-reveal style={`--d:${i * 90}ms`}>
             <dt><span class="v-icon"><Icon name={v.icon} size={24} /></span>{v.title}</dt>
             <dd>{v.text}</dd>
           </div>
@@ -62,18 +69,18 @@ const values = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section frame">
     <div class="container record">
-      <div class="media media--wide">
-        <Image src={grads} alt="Graduates celebrating by throwing their caps in the air" widths={[640, 1024, 1464]} sizes="(max-width: 1200px) 92vw, 1100px" loading="lazy" />
+      <div class="media media--wide" data-reveal="zoom">
+        <div data-parallax="0.08" data-max="40" class="pl"><Image src={grads} alt="Graduates in gowns throwing their caps in the air outside their college" widths={[640, 1024, 1463]} sizes="(max-width: 1200px) 92vw, 1200px" loading="lazy" /></div>
       </div>
       <div class="record-copy">
-        <h2>10+ years. 5000+ success stories.</h2>
-        <p class="lead">
+        <Split text="10+ years. 5000+ success stories." soft={3} />
+        <p class="lead" data-reveal>
           We combine deep admissions knowledge with genuine mentorship, so students join not just a college, but the right one
           for their future.
         </p>
-        <a href="/process/" class="text-link">See how we work</a>
+        <div class="rec-btn" data-reveal><CtaButton href="/process/" label="See how we work" /></div>
       </div>
     </div>
   </section>
@@ -83,26 +90,30 @@ const values = [
 
 <style>
   .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
-  .prose p { max-width: 62ch; }
+  .prose :global(h2) { font-size: clamp(2rem, 3.6vw, 3rem); }
+  .prose p:not(.kicker) { max-width: 62ch; color: var(--muted); }
   .prose h3 { margin-top: 2rem; }
-  .media { border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 4 / 5; }
+  .media { overflow: hidden; aspect-ratio: 4 / 5; }
   .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .mission { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .mission h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); }
-  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 2.5rem; margin: 0; }
-  .value dt { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 650; font-size: 1.2rem; color: var(--navy-900); margin-bottom: 0.4rem; }
-  .v-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: #fff; color: var(--navy-700); border: 1px solid var(--line); }
-  .value dd { margin: 0; color: var(--muted); }
+  .mission { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .mission :global(h2) { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
+  .value { padding: 1.75rem; background: var(--night-2); border: 1px solid var(--night-line); }
+  .value dt { display: grid; gap: 1.5rem; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; }
+  .v-icon { display: grid; place-items: center; width: 48px; height: 48px; background: var(--accent); color: #fff; }
+  .value dd { margin: 0; }
   .record { display: grid; gap: clamp(2rem, 4vw, 3rem); }
-  .media--wide { aspect-ratio: 21 / 8; }
-  .record-copy { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem 4rem; align-items: start; }
+  .media--wide { aspect-ratio: 21 / 9; position: relative; }
+  .pl { position: absolute; inset: -44px 0; }
+  .record-copy { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1rem 4rem; align-items: start; }
+  .record-copy :global(h2) { margin: 0; }
   .record-copy .lead { margin: 0; }
-  .record-copy .text-link { grid-column: 2; justify-self: start; }
+  .rec-btn { grid-column: 2; }
   @media (max-width: 900px) {
     .split, .mission, .record-copy { grid-template-columns: 1fr; }
-    .record-copy .text-link { grid-column: 1; }
+    .rec-btn { grid-column: 1; }
     .media { aspect-ratio: 4 / 3; }
-    .media--wide { aspect-ratio: 16 / 9; }
+    .media--wide { aspect-ratio: 16 / 10; }
   }
   @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
 </style>

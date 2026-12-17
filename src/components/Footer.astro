@@ -1,55 +1,66 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { SITE, NAV } from '../config/site';
 import { SERVICES } from '../config/services';
 import Social from './Social.astro';
 const year = new Date().getFullYear();
 ---
-<footer class="footer">
+<footer class="footer dark frame">
   <div class="container grid">
     <div class="about">
       <a href="/" aria-label="CollegeMedha home"><Logo light /></a>
-      <p>Leading the way in educational consulting since {SITE.founded}. We believe every student has a unique path to greatness.</p>
+      <p>Leading the way in admission counselling since {SITE.founded}. We believe every student has a unique path to greatness.</p>
+      <a class="wa" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Chat with an expert on WhatsApp</a>
       <Social />
     </div>
-    <nav aria-label="Footer">
-      <h2>Company</h2>
-      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
-    </nav>
-    <div>
-      <h2>Services</h2>
-      <ul>{SERVICES.slice(0, 6).map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
-    </div>
-    <div>
-      <h2>Get in touch</h2>
-      <ul>
-        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
-        <li>{SITE.address}</li>
-      </ul>
+    <div class="cols">
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2>Services</h2>
+        <ul>{SERVICES.map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><span>{SITE.address}</span></li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="container bottom">
-    <p>© {year} {SITE.name} (formerly {SITE.formerly}).</p>
+    <p>© {year} {SITE.name} (formerly {SITE.formerly}). All rights reserved.</p>
     <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
   </div>
 </footer>
 <style>
-  .footer { background: var(--navy-950); color: var(--on-dark-muted); padding-top: clamp(3.5rem, 8vw, 5.5rem); font-size: 0.95rem; }
-  .grid { display: grid; grid-template-columns: 1.6fr 1fr 1.3fr 1.3fr; gap: 2.5rem; }
-  .about p { margin-top: 1.25rem; max-width: 34ch; }
-  h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #fff; margin-bottom: 0.75rem; }
+  .footer { font-size: 1rem; border-top: 1px solid var(--night-line); }
+  .grid { display: grid; grid-template-columns: 1fr 1.4fr; }
+  .about { padding: clamp(3.5rem, 7vw, 5.5rem) 2rem clamp(2.5rem, 5vw, 4rem) 0; border-right: 1px solid var(--night-line); }
+  .about p { margin-top: 1.5rem; max-width: 36ch; font-size: 1.1rem; }
+  .wa { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.1rem; border: 1px solid rgb(255 255 255 / 0.16); color: #fff; font-family: var(--font-display); transition: background 0.2s, border-color 0.2s; }
+  .wa:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.35); }
+  .cols { display: grid; grid-template-columns: 0.8fr 1.2fr 1.2fr; gap: 2rem; padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem clamp(2rem, 5vw, 4rem); }
+  h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--on-dark-muted); margin-bottom: 0.9rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  li { min-height: 44px; display: flex; align-items: center; }
-  ul a { display: inline-flex; align-items: center; min-height: 44px; }
-  a { transition: color 0.2s; }
-  ul a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 3.5rem; padding-block: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.08); }
-  .bottom p { margin: 0; font-size: 0.875rem; }
+  li { min-height: 40px; display: flex; align-items: center; color: #fff; }
+  ul a { display: inline-flex; align-items: center; min-height: 40px; color: #fff; transition: color 0.2s; }
+  ul a:hover { color: var(--accent-on-dark); }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.75rem; border-top: 1px solid var(--night-line); }
+  .bottom p { margin: 0; font-size: 0.95rem; color: var(--on-dark-muted); }
   .stripe { display: flex; gap: 6px; }
-  .stripe span { width: 22px; height: 4px; border-radius: 4px; background: var(--red); }
+  .stripe span { width: 22px; height: 4px; background: var(--red); }
   .stripe span:nth-child(2) { background: var(--sky); }
   .stripe span:nth-child(3) { background: var(--green); }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .about { border-right: 0; border-bottom: 1px solid var(--night-line); padding-right: 0; }
+    .cols { padding-left: 0; }
+  }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:last-child { grid-column: 1 / -1; } }
 </style>

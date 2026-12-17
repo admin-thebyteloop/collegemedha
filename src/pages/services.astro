@@ -4,8 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Split from '../components/Split.astro';
+import CtaButton from '../components/CtaButton.astro';
+import { SERVICE_IMAGES } from '../config/images';
 import { SERVICES } from '../config/services';
-import essay from '../assets/images/essay-writing.jpg';
+import essay from '../assets/images/g/counsellor-family.jpg';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -31,43 +34,52 @@ const rest = packages.filter((p) => !p.featured);
   schema={[schema]}
 >
   <PageHero
+    kicker="Our services"
+    soft={1}
     title="End-to-end admission guidance"
     lead="Six services, one goal: the right course at the right college. Every service is one-on-one with an experienced counsellor."
   />
 
-  <section class="section">
+  <section class="section frame">
     <div class="container list">
-      {SERVICES.map((s) => (
-        <article class="row" id={s.slug}>
-          <span class="icon"><Icon name={s.icon} size={28} /></span>
+      {SERVICES.map((s, i) => (
+        <article class:list={['row', { flip: i % 2 === 1 }]} id={s.slug}>
+          <figure class="row-media" data-reveal={i % 2 ? 'right' : 'left'}>
+            <Image src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} widths={[400, 640, 794]} sizes="(max-width: 900px) 92vw, 460px" loading={i < 2 ? 'eager' : 'lazy'} />
+          </figure>
           <div class="row-body">
-            <h2>{s.title}</h2>
-            <p>{s.summary}</p>
+            <p class="num" data-reveal="fade">0{i + 1}</p>
+            <span class="icon" data-reveal="fade"><Icon name={s.icon} size={26} /></span>
+            <Split text={s.title} />
+            <p class="summary" data-reveal>{s.summary}</p>
+            <ul class="row-points">
+              {s.points.map((p, j) => <li data-reveal style={`--d:${120 + j * 80}ms`}><Icon name="check-circle" size={22} /> {p}</li>)}
+            </ul>
           </div>
-          <ul class="row-points">
-            {s.points.map((p) => <li><Icon name="check" size={20} /> {p}</li>)}
-          </ul>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section dark frame glow">
     <div class="container">
-      <div class="section-head">
-        <h2>Choose the support you need</h2>
-        <p>Every plan is tailored after your free consultation.</p>
+      <div class="head-split">
+        <div>
+          <p class="kicker" data-reveal="fade">How we can help</p>
+          <Split text="Choose the support you need" soft={2} />
+        </div>
+        <p data-reveal>Every plan is tailored after your free consultation.</p>
       </div>
       <div class="packages">
-        <article class="pkg pkg--featured">
+        <article class="pkg pkg--featured" data-reveal>
           <p class="who">{featured.who}</p>
           <h3>{featured.name}</h3>
           <p>{featured.text}</p>
-          <a href="/contact/" class="btn btn--light">Book free consultation <Icon name="arrow" size={18} /></a>
+          <CtaButton href="/contact/" label="Book free consultation" variant="light" class="pkg-btn" />
         </article>
         <div class="pkg-rest">
           {rest.map((p) => (
-            <article class="pkg">
+            <article class="pkg" data-reveal style="--d:120ms">
               <p class="who">{p.who}</p>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
@@ -78,14 +90,15 @@ const rest = packages.filter((p) => !p.featured);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section frame">
     <div class="container split">
-      <div class="media">
-        <Image src={essay} alt="Student preparing college application documents in a notebook beside a laptop" widths={[480, 800, 1344]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
+      <div class="media" data-reveal="left">
+        <Image src={essay} alt="A counsellor going through college options with a student and his mother" widths={[480, 800, 1261]} sizes="(max-width: 900px) 92vw, 580px" loading="lazy" />
       </div>
       <div>
-        <h2>Hassle-free applications</h2>
-        <p class="lead">
+        <p class="kicker" data-reveal="fade">Applications</p>
+        <Split text="Hassle-free applications" soft={1} />
+        <p class="lead" data-reveal>
           Forms, certificates, deadlines and counselling rounds can overwhelm any family. We organise every document, track
           every date and coordinate with colleges, so students can focus on their exams.
         </p>
@@ -97,38 +110,41 @@ const rest = packages.filter((p) => !p.featured);
 </BaseLayout>
 
 <style>
-  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4rem); }
-  .row { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; padding-block: 2.25rem; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
-  .row:target { background: var(--navy-50); box-shadow: 0 0 0 1rem var(--navy-50); border-radius: 2px; }
-  .icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-panel); background: var(--navy-50); color: var(--navy-700); grid-row: span 2; }
-  .row h2 { font-size: 1.5rem; margin-bottom: 0.35rem; }
-  .row-body p { color: var(--muted); margin: 0; }
-  .row-points { grid-column: 2; list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
-  .row-points li { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 500; }
-  .row-points :global(svg) { flex: none; color: var(--green); margin-top: 4px; }
+  .list { display: grid; gap: clamp(4rem, 8vw, 6.5rem); }
+  .row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; scroll-margin-top: 110px; }
+  .row.flip .row-media { order: 2; }
+  .row-media { margin: 0; overflow: hidden; aspect-ratio: 4 / 4.6; }
+  .row-media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .row:hover .row-media :global(img) { transform: scale(1.04); }
+  .row-body { position: relative; }
+  .num { position: absolute; top: 0; right: 0; margin: 0; font-family: var(--font-display); color: var(--muted); }
+  .icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1.75rem; background: var(--night); color: #fff; }
+  .row-body :global(h2) { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 0.5rem; }
+  .summary { font-size: 1.2rem; color: var(--muted); max-width: 44ch; }
+  .row-points { list-style: none; padding: 1.5rem 0 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; border-top: 1px solid var(--line); }
+  .row-points li { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 500; font-size: 1.1rem; }
+  .row-points :global(svg) { flex: none; color: var(--accent); margin-top: 3px; }
+  .row:target .row-body :global(h2) { color: var(--accent); }
 
-  .packages { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; }
-  .pkg { padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: var(--r-panel); background: #fff; border: 1px solid var(--line); }
-  .pkg p { color: var(--muted); margin: 0; }
-  .pkg .who { font-weight: 600; color: var(--sky); margin-bottom: 0.35rem; }
-  .pkg h3 { font-size: 1.5rem; }
-  .pkg-rest { display: grid; gap: 1.25rem; }
-  .pkg--featured { background: var(--navy-900); border-color: var(--navy-900); display: flex; flex-direction: column; }
-  .pkg--featured h3 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.25rem); }
-  .pkg--featured p { color: var(--on-dark); flex: 1; }
-  .pkg--featured .who { color: #9ed46c; flex: none; }
-  .pkg--featured .btn { align-self: flex-start; margin-top: 2rem; }
+  .packages { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; }
+  .pkg { padding: clamp(1.75rem, 3vw, 2.5rem); background: var(--night-2); border: 1px solid var(--night-line); }
+  .pkg p { margin: 0; }
+  .pkg .who { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-on-dark); margin-bottom: 0.75rem; }
+  .pkg h3 { font-size: 1.6rem; font-weight: 500; }
+  .pkg-rest { display: grid; gap: 1rem; }
+  .pkg--featured { background: var(--accent); border-color: var(--accent); display: flex; flex-direction: column; }
+  .pkg--featured h3 { color: #fff; font-size: clamp(2rem, 3.4vw, 2.75rem); }
+  .pkg--featured p { color: #fff; flex: 1; font-size: 1.15rem; }
+  .pkg--featured .who { color: #fff; flex: none; }
+  .pkg--featured :global(.pkg-btn) { align-self: flex-start; margin-top: 2.5rem; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
-  .media { border-radius: var(--r-panel); overflow: hidden; aspect-ratio: 3 / 2.2; }
+  .media { overflow: hidden; aspect-ratio: 4 / 3.2; }
   .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 900px) {
-    .list, .packages, .split { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .row { grid-template-columns: 1fr; }
-    .icon { grid-row: auto; }
-    .row-points { grid-column: 1; }
+    .row, .packages, .split { grid-template-columns: 1fr; }
+    .row.flip .row-media { order: 0; }
+    .row-media { aspect-ratio: 4 / 3; }
   }
 </style>

@@ -1,0 +1,26 @@
+---
+// Arrow tile + label button. On hover the arrow turns and the label rolls up.
+import Icon from './Icon.astro';
+interface Props { href: string; label: string; variant?: 'accent' | 'light' | 'dark'; external?: boolean; class?: string }
+const { href, label, variant = 'accent', external = false, class: cls } = Astro.props;
+---
+<a href={href} class:list={['cta-btn', `cta-btn--${variant}`, cls]} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="tile" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+  <span class="label"><span class="roll"><span>{label}</span><span aria-hidden="true">{label}</span></span></span>
+</a>
+<style>
+  .cta-btn { flex: none; display: inline-flex; align-items: stretch; min-height: 52px; font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; line-height: 1; white-space: nowrap; }
+  .tile { flex: none; display: grid; place-items: center; width: 52px; border-radius: 50%; background: var(--bg-btn); color: var(--fg-btn); transition: transform 0.5s var(--ease); }
+  .tile :global(svg) { transition: transform 0.5s var(--ease); }
+  .label { flex: none; display: grid; align-items: center; padding: 0 clamp(1.5rem, 3vw, 2.5rem); background: var(--bg-btn); color: var(--fg-btn); overflow: hidden; transition: background 0.3s var(--ease); }
+  .roll { display: grid; height: 1.25em; overflow: hidden; }
+  .roll > span { display: block; line-height: 1.25em; transition: transform 0.5s var(--ease); }
+  .cta-btn:hover .roll > span, .cta-btn:focus-visible .roll > span { transform: translateY(-100%); }
+  .cta-btn:hover .tile :global(svg) { transform: rotate(45deg); }
+  .cta-btn:hover .tile { transform: translateX(4px); }
+  .cta-btn--accent { --bg-btn: var(--accent); --fg-btn: #fff; }
+  .cta-btn--accent:hover .label { background: var(--accent-600); }
+  .cta-btn--light { --bg-btn: #fff; --fg-btn: var(--ink); }
+  .cta-btn--dark { --bg-btn: var(--night); --fg-btn: #fff; }
+  @media (max-width: 480px) { .cta-btn { width: 100%; } .label { flex: 1 1 auto; justify-content: center; text-align: center; } }
+</style>

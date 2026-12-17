@@ -45,7 +45,8 @@ const jsonLd = [orgSchema, ...schema];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0b1d47" />
+    <meta name="theme-color" content="#060d22" />
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const d = document.documentElement; d.classList.add('motion'); setTimeout(() => { if (!d.classList.contains('motion-ready')) d.classList.remove('motion'); }, 3000); }</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -73,5 +74,6 @@ const jsonLd = [orgSchema, ...schema];
     <Footer />
     <WhatsAppFab />
     <ActionBar />
+    <script>import '../scripts/motion.ts';</script>
   </body>
 </html>
