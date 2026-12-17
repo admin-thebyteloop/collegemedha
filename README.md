@@ -30,3 +30,16 @@ Images in `src/assets/images/` were generated with Higgsfield.
 ## Deploy
 
 Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages): build command `npm run build`, output directory `dist`.
+
+## Deployment (Vercel + GitHub Actions)
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds and deploys to Vercel production.
+Vercel's own Git auto-deploys are turned off in `vercel.json` so each push deploys once.
+
+One-time setup:
+
+1. Create the project on Vercel (Add New, Project, import `admin-thebyteloop/collegemedha`). Framework: Astro.
+2. Create a token at https://vercel.com/account/tokens.
+3. In Vercel project Settings, General, copy the Project ID; in your team or account settings copy the Team/Org ID.
+4. In GitHub, Settings, Secrets and variables, Actions, add `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
+5. Re-run the workflow from the Actions tab (or push to `main`).
