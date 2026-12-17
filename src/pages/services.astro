@@ -44,7 +44,7 @@ const rest = packages.filter((p) => !p.featured);
     <div class="container list">
       {SERVICES.map((s, i) => (
         <article class:list={['row', { flip: i % 2 === 1 }]} id={s.slug}>
-          <figure class="row-media" data-reveal={i % 2 ? 'right' : 'left'}>
+          <figure class="row-media" data-reveal="mask">
             <Image src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} widths={[400, 640, 794]} sizes="(max-width: 900px) 92vw, 460px" loading={i < 2 ? 'eager' : 'lazy'} />
           </figure>
           <div class="row-body">
@@ -116,6 +116,7 @@ const rest = packages.filter((p) => !p.featured);
   .row-media { margin: 0; overflow: hidden; aspect-ratio: 4 / 4.6; }
   .row-media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .row:hover .row-media :global(img) { transform: scale(1.04); }
+  :global(.motion) .row-media :global(img) { transition: transform 2s var(--ease-out); }
   .row-body { position: relative; }
   .num { position: absolute; top: 0; right: 0; margin: 0; font-family: var(--font-display); color: var(--muted); }
   .icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1.75rem; background: var(--night); color: #fff; }

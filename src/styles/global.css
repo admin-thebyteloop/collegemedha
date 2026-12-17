@@ -175,6 +175,14 @@ strong { font-weight: 600; }
 .motion [data-reveal='zoom'] { transform: scale(0.94); }
 .motion [data-reveal].is-in { transform: none; }
 
+/* Image mask reveal: the frame wipes open from the bottom while the photo
+   settles from a slight zoom. Used for large photos. */
+.motion [data-reveal='mask'] { opacity: 1; transform: none; }
+.motion [data-reveal='mask'] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--ease-out); transition-delay: var(--d, 0ms); }
+.motion [data-reveal='mask'] img { transform: scale(1.35); transition: transform 2s var(--ease-out); transition-delay: var(--d, 0ms); }
+.motion [data-reveal='mask'].is-in > * { clip-path: inset(0 0 0 0); }
+.motion [data-reveal='mask'].is-in img { transform: scale(var(--img-scale, 1)); }
+
 /* Scroll-scrubbed statement: words fill in from pale to ink as you read. */
 .motion [data-scrub] .w { color: var(--scrub-off, #c3cbdb); transition: color 0.25s linear; }
 .motion [data-scrub] .w.on { color: inherit; }

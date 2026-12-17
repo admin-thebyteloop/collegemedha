@@ -85,13 +85,13 @@ const faqSchema = {
       </ul>
     </div>
     <div class="container hero-media">
-      <figure class="hm hm-1" data-reveal style="--d:200ms">
+      <figure class="hm hm-1" data-reveal="mask" style="--d:350ms">
         <div data-parallax="0.05" data-max="28"><Image src={heroStudent} alt="A Class 12 student holding her notebooks, ready to plan her admission" widths={[360, 560, 744]} sizes="(max-width: 760px) 70vw, 30vw" loading="eager" fetchpriority="high" /></div>
       </figure>
-      <figure class="hm hm-2" data-reveal style="--d:320ms">
+      <figure class="hm hm-2" data-reveal="mask" style="--d:530ms">
         <div data-parallax="-0.04" data-max="28"><Image src={heroFamily} alt="A CollegeMedha counsellor showing college options on a laptop to a student and his mother" widths={[480, 800, 1261]} sizes="(max-width: 760px) 90vw, 36vw" loading="eager" /></div>
       </figure>
-      <figure class="hm hm-3" data-reveal style="--d:440ms">
+      <figure class="hm hm-3" data-reveal="mask" style="--d:710ms">
         <div data-parallax="0.07" data-max="28"><Image src={heroConsultant} alt="A senior CollegeMedha consultant explaining admission options" widths={[360, 560, 747]} sizes="(max-width: 760px) 70vw, 30vw" loading="eager" /></div>
       </figure>
     </div>
@@ -254,7 +254,7 @@ const faqSchema = {
           </ul>
         </div>
       </div>
-      <figure class="values-img">
+      <figure class="values-img" data-reveal="mask">
         <div data-parallax="0.1" data-max="56"><Image src={valuesImg} alt="A smiling college student with her backpack" widths={[480, 793]} sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" /></div>
       </figure>
     </div>
@@ -307,7 +307,8 @@ const faqSchema = {
   .hero-media { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(1rem, 2.5vw, 2.25rem); align-items: start; margin-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
   .hm { margin: 0; overflow: hidden; }
   .hm > div { will-change: transform; }
-  .hm :global(img) { width: 100%; object-fit: cover; transform: scale(1.16); }
+  .hm { --img-scale: 1.16; }
+  .hm :global(img) { width: 100%; object-fit: cover; transform: scale(var(--img-scale)); }
   .hm-1 :global(img), .hm-3 :global(img) { aspect-ratio: 4 / 5.2; }
   .hm-2 { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .hm-2 :global(img) { aspect-ratio: 4 / 3.4; }
