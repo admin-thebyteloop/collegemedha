@@ -106,6 +106,15 @@ strong { font-weight: 600; }
 }
 .glow > * { position: relative; z-index: 1; }
 
+/* Flowing smoke behind blue sections (src/scripts/smoke.ts). It fades in once
+   drawn; until then, or without WebGL, the flat navy shows. */
+.has-smoke { isolation: isolate; }
+canvas.smoke {
+  position: absolute; z-index: -2; inset: 0 0 auto; display: block; width: 100%; height: var(--smoke-h, 100%);
+  opacity: 0; transition: opacity 1.2s ease; pointer-events: none;
+}
+canvas.smoke.is-on { opacity: 1; }
+
 /* Kicker: small square + uppercase label. */
 .kicker {
   display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem;
